@@ -485,7 +485,8 @@ function mountProcess(el, b){
 }
 function mountSort(el, b){
   let deck, placed, msg, msgCls;
-  const reset = () => { deck = shuffle(b.cards); placed = b.piles.map(()=>[]); msg = "Tap the pile where this sentence belongs."; msgCls=""; draw(); };
+  const mixed = d => d.every((c,i)=>i<2 || !(c.p===d[i-1].p && c.p===d[i-2].p));
+  const reset = () => { let n=0; do { deck = shuffle(b.cards); } while(!mixed(deck) && ++n<200); placed = b.piles.map(()=>[]); msg = "Tap the pile where this sentence belongs."; msgCls=""; draw(); };
   const draw = (shake) => {
     const card = deck[0];
     el.innerHTML = `${origHTML(b.orig)}<div class="label">${b.cards.length-deck.length} of ${b.cards.length} sorted</div>
