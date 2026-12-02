@@ -383,9 +383,9 @@ mark.a4{background:#E3D4F3}
 .vw{all:unset;cursor:pointer;font-weight:700;color:#02437E;text-decoration:underline dotted #02437E 2px;text-underline-offset:4px;-webkit-tap-highlight-color:transparent}
 .vw:focus-visible{outline:2px solid #02437E;outline-offset:2px;border-radius:3px}
 .vw[aria-expanded="true"]{text-decoration-style:solid}
-.vw[aria-expanded="true"]::after{content:attr(data-m);display:inline-block;margin:2px 0 2px 6px;font-family:var(--f-ui);font-weight:500;font-size:14px;line-height:1.35;color:#152033;background:#CFE0F5;border-radius:6px;padding:3px 8px;text-decoration:none;vertical-align:1px}
 .vw.demo{cursor:default}
 .nw{white-space:nowrap}
+.vm{display:block;margin:4px 0 6px;font-family:var(--f-ui);font-weight:500;font-size:14px;line-height:1.4;color:#152033;background:#CFE0F5;border-radius:8px;padding:6px 10px}
 .split{display:flex;flex-direction:column;gap:10px;min-height:420px}
 .split-text{flex:0 0 46%;overflow-y:auto;-webkit-overflow-scrolling:touch;border:2px solid #02437E;border-radius:14px;background:#fff;padding:0 16px 4px;position:relative}
 .split-tag{position:sticky;top:0;z-index:1;background:#fff;margin:0 -16px 6px;padding:8px 16px 6px;border-bottom:1px solid #D5DFEB;font-family:var(--f-ui);font-size:11.5px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:#02437E}
@@ -650,7 +650,7 @@ function quiz(QZ){
       <div class="act"><p class="lede" style="font-size:18px">${QZ.intro?"When you're ready, answer ":""}${qs.length} questions${QZ.intro?" on the key words":" on the exam strategies from Units 1–3"}. You need ${QZ.pass}% to pass, and you can try as many times as you like.</p>
       ${r?`<div class="fb ${r.passed?"ok":"no"}"><b>Your best score so far: ${r.best}%</b><div>${r.passed?"You've passed this part.":"Not passed yet."}</div></div>`:""}
       <button class="btn big" id="qStart">${r?"Try the questions again":"Start the questions"}</button></div>${footer()}</div>`;
-    main.querySelectorAll(".vw:not(.demo)").forEach(b=>b.onclick=()=>{ const o=b.getAttribute("aria-expanded")!=="true"; b.setAttribute("aria-expanded",o); });
+    main.querySelectorAll(".vw:not(.demo)").forEach(b=>b.onclick=()=>{ const o=b.getAttribute("aria-expanded")!=="true"; b.setAttribute("aria-expanded",o); const host=b.closest(".nw")||b; const nx=host.nextElementSibling; if(nx&&nx.classList.contains("vm")) nx.remove(); if(o){ const m=document.createElement("span"); m.className="vm"; m.setAttribute("role","note"); m.textContent=b.dataset.m; host.after(m); } });
     $("qStart").onclick = () => { Q = {i:0, res:[]}; question(); };
   };
   const question = () => {
