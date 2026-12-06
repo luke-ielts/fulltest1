@@ -3,782 +3,559 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>IELTS Academic Reading: Final Practice Test</title>
-<meta name="description" content="A full IELTS Academic Reading practice test: three passages, 40 questions, with the passage on screen while you answer.">
-<meta property="og:title" content="IELTS Academic Reading: Final Practice Test">
-<meta property="og:description" content="Three passages, 40 questions and an estimated band score.">
+<style>:root{color-scheme:light;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}body{margin:0;font:14px system-ui,sans-serif}img{max-width:100%}[hidden]{display:none!important}</style>
+<title>IELTS Academic Reading · Final practice test</title>
+<meta name="description" content="A full IELTS Academic Reading mock test: three passages, 40 questions, a 60-minute timer, a band score and answer explanations.">
+<meta property="og:title" content="IELTS Academic Reading · Final practice test">
+<meta property="og:description" content="Three passages, 40 questions and a 60-minute timer, with instant scoring and a band score.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&display=swap">
 <style>
-/* Layout: single-column course reader — sticky top bar with lesson menu and progress; home, lesson and quiz views swap in place. */
+/* Layout: one-screen exam app — part tabs on top, passage scrolls above a pinned question panel (side by side on wide screens), drag the divider to resize. */
 :root{
-  --bg:#FFFFFF; --surface:#FFFFFF; --ink:#152033; --muted:#566479; --line:#D9E1EB;
-  --brand:#02437E; --brand-ink:#FFFFFF; --brand-soft:#E2EBF6; --accent:#E8742F; --accent-soft:#FDEBDF;
-  --good:#1B7443; --good-soft:#E1F2E8; --bad:#B42318; --bad-soft:#FBE7E5;
-  --ill-bg:#E6EEF7; --ill-desk:#D9C3A3; --ill-desk2:#C8AE8A; --ill-paper:#FFFFFF; --ill-line:#B9C6D6; --ill-1:#02437E; --ill-2:#6FA3D6; --ill-3:#E8742F; --ill-4:#9DB7CF;
+  --bg:#F4F7FB; --surface:#FFFFFF; --ink:#152033; --muted:#566479; --line:#D9E1EB;
+  --brand:#02437E; --brand-ink:#FFFFFF; --brand-soft:#E2EBF6;
+  --good:#1B7443; --good-soft:#E1F2E8; --bad:#B42318; --bad-soft:#FBE7E5; --part:#9A5B00; --part-soft:#FFF1D6;
+  --warn:#A45500; --mark:#FFE27A; --mark-ink:#152033;
   --f-read:"Source Serif 4", Georgia, "Times New Roman", serif;
   --f-ui:"Atkinson Hyperlegible", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
-  color-scheme:light;
-  padding-top:env(safe-area-inset-top,0px); padding-bottom:env(safe-area-inset-bottom,0px);
+  --fs:1; --qh:52%;
 }
 
 *{box-sizing:border-box}
-html,body{margin:0}
-body{background:var(--bg);color:var(--ink);font-family:var(--f-ui);font-size:16px;line-height:1.5}
-body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:30;background:var(--surface)}
+html,body{height:100%}
+body{display:flex;flex-direction:column;overflow:hidden;background:var(--bg);color:var(--ink);font-family:var(--f-ui);font-size:16px;line-height:1.45}
 button{font:inherit;color:inherit;cursor:pointer}
 button:disabled{cursor:default}
-:focus-visible{outline:3px solid var(--brand);outline-offset:2px}
+button:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid var(--brand);outline-offset:2px}
 .gut{padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
-img{max-width:100%}
-[hidden]{display:none!important}
 
 /* top bar */
-.bar{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;background:var(--surface);border-bottom:1px solid var(--line)}
-.bar-in{max-width:880px;margin:0 auto;display:flex;align-items:center;gap:12px;padding-block:10px}
-.menu-btn{flex:none;border:1px solid var(--line);background:var(--surface);border-radius:10px;height:40px;padding:0 12px;display:flex;align-items:center;gap:8px;font-weight:700;font-size:14px}
-.menu-btn i{display:block;width:16px;height:2px;background:currentColor;box-shadow:0 5px 0 currentColor,0 -5px 0 currentColor}
-.bar-title{flex:1;min-width:0}
-.bar-title span{display:block;font-size:12px;color:var(--muted);letter-spacing:.05em;text-transform:uppercase}
-.bar-title b{display:block;font-size:15px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.prog{flex:none;text-align:right;font-size:12px;color:var(--muted);font-variant-numeric:tabular-nums;min-width:64px}
-.prog b{display:block;font-size:15px;color:var(--brand)}
-.progline{height:4px;background:var(--brand-soft)}
-.progline i{display:block;height:100%;width:0;background:var(--brand);transition:width .4s}
+.bar{display:flex;align-items:center;gap:10px;padding-block:10px;background:var(--surface);border-bottom:1px solid var(--line);flex:none}
+.bar .ttl{flex:1;min-width:0}
+.bar .ttl b{display:block;font-size:15px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.bar .ttl span{font-size:12px;color:var(--muted);letter-spacing:.04em;text-transform:uppercase}
+.timer{font-variant-numeric:tabular-nums;font-weight:700;font-size:17px;padding:6px 10px;border-radius:8px;background:var(--brand-soft);color:var(--brand);min-width:72px;text-align:center}
+.timer.warn{color:var(--warn)} .timer.crit{background:var(--bad-soft);color:var(--bad)}
+.tools{display:flex;gap:4px}
+.ibtn{border:1px solid var(--line);background:var(--surface);border-radius:8px;height:36px;min-width:36px;padding:0 8px;font-weight:700;font-size:14px}
 
-/* drawer */
-.scrim{position:fixed;inset:0;background:rgba(5,12,24,.45);z-index:40}
-.drawer{position:fixed;top:0;bottom:0;left:0;width:min(340px,88vw);background:var(--surface);z-index:41;padding:calc(18px + env(safe-area-inset-top,0px)) 16px calc(18px + env(safe-area-inset-bottom,0px)) max(16px,env(safe-area-inset-left,0px));overflow-y:auto;display:flex;flex-direction:column;gap:6px;box-shadow:4px 0 24px rgba(0,0,0,.18)}
-.drawer h2{font-family:var(--f-read);font-weight:600;font-size:19px;line-height:1.25;margin:0 0 10px}
-.navitem{display:flex;gap:12px;align-items:center;text-align:left;border:0;background:transparent;border-radius:10px;padding:10px;width:100%}
-.navitem:hover{background:var(--bg)}
-.navitem[aria-current="page"]{background:var(--brand-soft)}
-.navitem small{display:block;font-size:12px;color:var(--muted)}
-.navitem b{display:block;font-size:15px;line-height:1.3}
-.tick{flex:none;width:26px;height:26px;border-radius:50%;border:2px solid var(--line);display:grid;place-items:center;font-size:13px;font-weight:700;color:var(--muted)}
-.tick.done{background:var(--good);border-color:var(--good);color:var(--surface)}
-.drawer .closebtn{align-self:flex-start;margin-top:12px;border:1px solid var(--line);background:var(--surface);border-radius:10px;padding:8px 14px;font-weight:700}
+/* part tabs */
+.tabs{flex:none;display:flex;gap:6px;padding-block:8px;background:var(--surface);border-bottom:1px solid var(--line);overflow-x:auto;scrollbar-width:none}
+.tab{flex:1;min-width:0;border:1.5px solid var(--line);background:var(--surface);border-radius:10px;padding:6px 8px;display:flex;flex-direction:column;align-items:center;line-height:1.2}
+.tab b{font-size:14px}
+.tab span{font-size:12px;color:var(--muted);font-variant-numeric:tabular-nums}
+.tab[aria-selected="true"]{background:var(--brand);border-color:var(--brand);color:var(--brand-ink)}
+.tab[aria-selected="true"] span{color:var(--brand-ink);opacity:.85}
 
-/* page */
-main{max-width:880px;margin:0 auto;padding-block:20px 56px}
-.col{max-width:68ch;margin:0 auto;display:flex;flex-direction:column;gap:28px}
-.kick{font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--accent)}
-h1{font-family:var(--f-read);font-weight:600;font-size:clamp(28px,6vw,40px);line-height:1.12;margin:0;text-wrap:balance}
-h2.bh{font-family:var(--f-read);font-weight:600;font-size:23px;line-height:1.25;margin:0 0 8px;text-wrap:balance}
-.prose{font-family:var(--f-read);font-size:18px;line-height:1.65}
-.prose p{margin:0 0 .8em}.prose p:last-child{margin-bottom:0}
-.lede{font-family:var(--f-read);font-size:19px;line-height:1.6;color:var(--muted);margin:0}
+/* main split */
+.main{flex:1;min-height:0;display:flex;flex-direction:column;position:relative}
+.passage{flex:1;min-height:0;overflow-y:auto;padding-block:18px 28px;-webkit-overflow-scrolling:touch}
+.ptext{max-width:66ch;margin:0 auto;font-family:var(--f-read);font-size:calc(17px * var(--fs));line-height:1.62}
+.ptext h1{font-family:var(--f-read);font-weight:600;font-size:1.35em;line-height:1.2;margin:0 0 4px;text-wrap:balance}
+.ptext h3{font-family:var(--f-read);font-weight:600;font-size:1em;font-style:italic;margin:0 0 6px;padding-left:36px}
+.ptext .src{font-family:var(--f-ui);font-size:13px;color:var(--muted);margin:0 0 18px}
+.para{display:grid;grid-template-columns:28px minmax(0,1fr);gap:8px;margin:0 0 14px}
+.para .lt{font-family:var(--f-ui);font-weight:700;font-size:13px;color:var(--brand);background:var(--brand-soft);border-radius:6px;height:24px;width:24px;display:grid;place-items:center;margin-top:3px}
+.para .lt.blank{background:transparent}
+.para p{margin:0}
+.sect{font-family:var(--f-ui);font-size:12px;font-weight:700;letter-spacing:.07em;text-transform:uppercase;color:var(--brand);margin:20px 0 8px;padding-left:36px;display:flex;align-items:center;gap:8px}
+.sect::after{content:"";flex:1;height:1px;background:var(--line)}
+.ev.on{background:var(--mark);color:var(--mark-ink);border-radius:3px;box-shadow:0 0 0 2px var(--mark);transition:background .3s}
 
-/* figures */
-.fig{position:relative;margin:0;border-radius:14px;overflow:hidden;background:var(--ill-bg)}
-.lcard,.next,.col > .act{background:var(--brand-soft);border-color:transparent}
-.fig svg{display:block;width:100%;height:auto}
-.fig .photo{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
-.fig.banner{border-radius:0 0 14px 14px}
-.fig .cap{position:relative;padding:10px 18px;background:var(--ill-1);color:var(--ill-bg);font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase}
-.fig .cap p{margin:0}
-.wide{margin-inline:calc(-1 * max(16px,env(safe-area-inset-left,0px)))}
-@media (min-width:760px){.wide{margin-inline:-48px}.fig.banner{border-radius:14px}}
+.divider{flex:none;height:24px;display:grid;place-items:center;background:var(--surface);border-top:1px solid var(--line);touch-action:none;cursor:row-resize}
+.divider i{width:44px;height:5px;border-radius:3px;background:var(--line)}
 
-/* section rhythm */
-.col.lesson{gap:32px}
-.sec{border-top:1px solid var(--line);padding-top:30px}
-.band{margin-inline:calc(-1 * max(16px,env(safe-area-inset-left,0px)));padding:22px max(16px,env(safe-area-inset-left,0px)) 26px;background:var(--brand-soft);display:flex;flex-direction:column;gap:14px}
-@media (min-width:760px){.band{margin-inline:-48px;padding:28px 48px 32px;border-radius:18px}}
-.band-head{display:flex;align-items:center;gap:12px}
-.band-icon{flex:none;width:42px;height:42px;border-radius:12px;background:var(--brand);color:var(--brand-ink);display:grid;place-items:center}
-.band-icon svg{width:22px;height:22px}
-.band-head small{display:block;font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--accent)}
-.band-head b{display:block;font-size:19px;line-height:1.25}
-.band-head span.sub{display:block;font-size:14px;color:var(--muted);margin-top:2px}
-.band .act{border-color:transparent;box-shadow:0 1px 3px rgba(2,30,60,.08)}
-.band .cards .flash{min-height:132px}
-.flash .front{font-size:19px}
-.band + .band{margin-top:-8px}
-
-/* continue sections */
-.chunk{display:flex;flex-direction:column;gap:32px;scroll-margin-top:calc(84px + env(safe-area-inset-top,0px))}
-.cont{display:flex;align-items:center;gap:14px}
-.cont::before,.cont::after{content:"";flex:1;height:1px;background:var(--line)}
-.cont .btn{display:inline-flex;align-items:center;gap:8px;padding:13px 26px;border-radius:30px}
-.cont .done{font-size:13px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
-/* callout */
-.note{display:grid;grid-template-columns:44px minmax(0,1fr);gap:14px;align-items:start;background:var(--accent-soft);border-radius:14px;padding:18px}
-.note-ic{width:44px;height:44px;border-radius:50%;background:var(--accent);color:var(--surface);display:grid;place-items:center;font-weight:700;font-size:22px;font-family:var(--f-read)}
-.note .prose{font-size:18px;font-weight:600}
-/* tabs */
-.tabs{border:1px solid var(--line);border-radius:14px;overflow:hidden}
-.tablist{display:flex;background:var(--brand-soft)}
-.tablist button{flex:1;border:0;background:transparent;padding:14px 10px;font-weight:700;font-size:15px;color:var(--muted);border-bottom:3px solid transparent}
-.tablist button[aria-selected="true"]{color:var(--brand);background:var(--surface);border-bottom-color:var(--brand)}
-.tabpanel{padding:18px}
-.tabpanel .prose{font-size:17px}
-.tabpanel ul{margin:.4em 0 0;padding-left:1.2em}
-/* tick boxes */
-.choice .box{width:20px;height:20px;border-radius:5px;border:2px solid var(--muted);flex:none;display:grid;place-items:center;font-size:13px;line-height:1;color:var(--brand-ink)}
-.choice[aria-checked="true"] .box{border-color:var(--brand);background:var(--brand)}
-.choice.right .box{border-color:var(--good);background:var(--good);color:var(--surface)}
-.choice.wrong .box{border-color:var(--bad);background:var(--bad);color:var(--surface)}
-/* text diagrams */
-.dgm{margin:0;border-radius:14px;background:var(--ill-bg);padding:18px;display:flex;flex-direction:column;gap:12px;font-size:14.5px;line-height:1.45}
-.orig{background:var(--bg);border:1px solid var(--line);border-left:0;border-radius:10px;padding:12px 14px;display:flex;flex-direction:column;gap:6px}
-.orig small{font-size:11.5px;font-weight:700;letter-spacing:.07em;text-transform:uppercase;color:var(--accent)}
-.orig p{margin:0;font-family:var(--f-read);font-size:17px;line-height:1.5}
-.orig p + p{padding-top:6px;border-top:1px dashed var(--line)}
-.docimg{display:block;width:100%;padding:0;border:1px solid var(--line);border-radius:10px;background:#fff;overflow:hidden;cursor:zoom-in;position:relative}
-.docimg img{display:block;width:100%;height:auto}
-.docimg .zoomhint{position:absolute;right:10px;bottom:10px;background:var(--brand);color:var(--brand-ink);font-size:12.5px;font-weight:700;border-radius:14px;padding:5px 11px}
-.docfig{margin:0;display:flex;flex-direction:column;gap:8px}
-.docfig figcaption{font-size:13.5px;color:var(--muted)}
-.lightbox{position:fixed;inset:0;z-index:60;background:rgba(5,12,24,.92);display:flex;flex-direction:column}
-.lb-bar{display:flex;gap:8px;justify-content:flex-end;padding:calc(10px + env(safe-area-inset-top,0px)) max(12px,env(safe-area-inset-right,0px)) 10px max(12px,env(safe-area-inset-left,0px))}
-.lb-bar button{border:0;border-radius:10px;padding:10px 16px;font-weight:700;background:#fff;color:#152033}
-.lb-scroll{flex:1;overflow:auto;-webkit-overflow-scrolling:touch;padding:0 12px calc(16px + env(safe-area-inset-bottom,0px))}
-.lb-scroll img{display:block;width:100%;max-width:1100px;margin:0 auto;background:#fff;border-radius:6px}
-.lightbox.zoomed .lb-scroll img{width:auto;max-width:none}
-.proc-body .docimg{margin-top:12px}
-.fitb{font:inherit;font-size:17px;font-weight:700;width:9em;max-width:100%;border:0;border-bottom:2px solid var(--brand);background:var(--brand-soft);color:var(--ink);padding:3px 8px;margin:0 4px;border-radius:6px 6px 0 0}
-.dg-cap{font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--brand)}
-.dg-two{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px}
-.dg-win,.dg-card,.dg-note{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:14px;display:flex;flex-direction:column;gap:8px;min-width:0}
-.dg-card small,.dg-note small{font-size:11.5px;font-weight:700;letter-spacing:.07em;text-transform:uppercase;color:var(--muted)}
-.dg-card p{margin:0}
-.dg-winbar{display:flex;align-items:center;gap:5px;margin:-14px -14px 4px;padding:9px 12px;background:var(--brand-soft);border-radius:12px 12px 0 0}
-.dg-winbar i{width:9px;height:9px;border-radius:50%;background:var(--ill-4)}
-.dg-winbar b{margin-left:8px;font-size:14px;color:var(--brand)}
-.dg-search{display:flex;align-items:center;gap:8px;border:1.5px solid var(--line);border-radius:22px;padding:6px 6px 6px 14px}
-.dg-search span{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.dg-search em{font-style:normal;font-weight:700;font-size:13px;background:var(--brand);color:var(--brand-ink);border-radius:16px;padding:5px 12px}
-.dg-sub{color:var(--muted);font-size:13px}
-.dg-res{display:flex;flex-direction:column;gap:5px;padding-top:8px;border-top:1px solid var(--line)}
-.dg-line{height:8px;border-radius:4px;background:var(--brand);opacity:.55;width:85%}.dg-line.short{width:60%;background:var(--ill-line);opacity:1}
-.dg-chips{display:flex;flex-wrap:wrap;gap:6px}
-.dg-chips span{font-size:12px;font-weight:700;background:var(--brand-soft);color:var(--brand);border-radius:12px;padding:3px 10px}
-.dg-tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px}
-.dg-tile{border-radius:12px;padding:14px;display:flex;flex-direction:column;gap:4px;background:var(--surface);border:1px solid var(--line)}
-.dg-tile b{font-family:var(--f-read);font-size:34px;line-height:1;color:var(--accent)}
-.dg-tile.t0 b,.dg-tile.t2 b,.dg-tile.t4 b{color:var(--brand)}
-.dg-tile strong{font-size:16px}
-.dg-tile span{color:var(--muted);font-size:14px}
-.dg-three{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px}
-.dg-src{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:14px;display:flex;flex-direction:column;gap:6px}
-.dg-ic{width:44px;height:44px;color:var(--brand)}.dg-ic svg{width:100%;height:100%}
-.dg-src strong{font-size:15.5px;line-height:1.3}
-.dg-src span{color:var(--muted);font-size:14px}
-.dg-src em{font-style:normal;font-weight:700;align-self:flex-start;border-radius:12px;padding:3px 12px;font-size:13.5px}
-.dg-src em.ok{background:var(--good-soft);color:var(--good)} .dg-src em.no{background:var(--bad-soft);color:var(--bad)}
-.dg-notehead{font-family:var(--f-read);font-weight:600;font-size:17px;color:var(--brand)}
-.dg-entry{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:8px 12px;padding-top:10px;border-top:1px dashed var(--line)}
-.dg-entry div{display:flex;flex-direction:column}
-.dg-entry span{font-size:14px}
-.dg-entry.empty span{height:18px;border-bottom:1.5px solid var(--line)}
-.dg-flow{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);gap:10px;align-items:center}
-@media (max-width:560px){.dg-flow{grid-template-columns:minmax(0,1fr)}.dg-flow .dg-arrow{transform:rotate(90deg)}}
-.dg-arrow{font-size:26px;font-weight:700;color:var(--brand);text-align:center;line-height:1}
-.dg-arrow.down{transform:none}
-.dg-stack{display:flex;flex-direction:column;gap:8px}
-.dg-card.main{border-color:var(--brand)}
-.dgm mark{border-radius:4px;padding:0 3px;color:var(--ink)}
-.dgm mark.m0{background:#FFD8B8}.dgm mark.m1{background:#FBE7A6}.dgm mark.m2{background:#BFE6D5}.dgm mark.m3{background:#E3CCF0}
-.hang{padding-left:1.6em;text-indent:-1.6em;margin:0}
-.dg-refs{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:10px}
-.dg-refs li{display:flex;flex-direction:column;gap:3px}
-.dg-type{align-self:flex-start;font-size:11.5px;font-weight:700;background:var(--brand-soft);color:var(--brand);border-radius:10px;padding:2px 9px}
-.dg-az{align-self:flex-start;font-size:12.5px;font-weight:700;color:var(--accent)}
-.dg-checks{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:10px}
-.dg-checks li{display:grid;grid-template-columns:26px minmax(0,1fr);gap:10px;align-items:start;padding:8px;border-radius:8px}
-.dg-checks li.no{background:var(--bad-soft)} .dg-checks li.warn{background:var(--accent-soft)}
-.dg-checks p{margin:0}
-.dg-checks small{font-weight:700;font-size:12.5px;text-transform:none;letter-spacing:0}
-.dg-checks li.ok small{color:var(--good)} .dg-checks li.no small{color:var(--bad)} .dg-checks li.warn small{color:var(--accent)}
-.dg-mark{width:24px;height:24px;border-radius:50%;display:grid;place-items:center;font-weight:700;font-size:13px;color:var(--surface)}
-.dg-checks li.ok .dg-mark{background:var(--good)} .dg-checks li.no .dg-mark{background:var(--bad)} .dg-checks li.warn .dg-mark{background:var(--accent)}
-
-/* numbered list */
-.nlist{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:10px}
-.nlist li{display:grid;grid-template-columns:34px minmax(0,1fr);gap:12px;align-items:start;font-family:var(--f-read);font-size:18px;line-height:1.55}
-.nlist li > span{width:30px;height:30px;border-radius:50%;background:var(--brand);color:var(--brand-ink);display:grid;place-items:center;font-family:var(--f-ui);font-weight:700;font-size:14px;margin-top:1px}
-.nlist p{margin:0}
-
-/* accordion */
-.acc{border-top:1px solid var(--line)}
-.acc details{border-bottom:1px solid var(--line)}
-.acc summary{list-style:none;cursor:pointer;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:16px 4px;font-weight:700;font-size:17px}
-.acc summary::-webkit-details-marker{display:none}
-.acc summary::after{content:"+";flex:none;width:28px;height:28px;border-radius:50%;background:var(--brand-soft);color:var(--brand);display:grid;place-items:center;font-size:20px;line-height:1}
-.acc details[open] summary::after{content:"–"}
-.acc .prose{padding:0 4px 18px;font-size:17px}
-
-/* activity card */
-.act{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:20px;display:flex;flex-direction:column;gap:14px}
-.act .label{font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--brand)}
-.act .q{font-size:18px;font-weight:700;line-height:1.4}
-.act .q p{margin:0}
+.qpanel{flex:none;height:var(--qh);min-height:0;display:flex;flex-direction:column;background:var(--surface)}
+.chips{display:flex;gap:6px;overflow-x:auto;padding-block:4px 10px;flex:none;scrollbar-width:none}
+.chip{flex:none;min-width:34px;height:34px;padding:0 6px;border-radius:17px;border:1.5px solid var(--line);background:var(--surface);font-weight:700;font-size:14px;font-variant-numeric:tabular-nums}
+.chip.done{background:var(--brand-soft);border-color:var(--brand);color:var(--brand)}
+.chip.cur{background:var(--brand);border-color:var(--brand);color:var(--brand-ink)}
+.chip.ok{background:var(--good-soft);border-color:var(--good);color:var(--good)}
+.chip.half{background:var(--part-soft);border-color:var(--part);color:var(--part)}
+.chip.no{background:var(--bad-soft);border-color:var(--bad);color:var(--bad)}
+.chip.ok.cur,.chip.no.cur,.chip.half.cur{box-shadow:0 0 0 3px var(--brand)}
+.chip.res{padding:0 12px}
+.qbody{flex:1;min-height:0;overflow-y:auto;padding-block:2px 12px}
+.qinner{max-width:60ch;margin:0 auto;display:flex;flex-direction:column;gap:12px}
+.instr{font-size:12.5px;line-height:1.35;color:var(--muted);background:var(--bg);border-radius:8px;padding:6px 10px}
+.instr b{color:var(--ink)}
+.qtext{font-size:17px;font-weight:700;display:flex;gap:10px}
+.sgap{display:inline-block;min-width:3.2em;padding:0 8px;margin:0 2px;border-bottom:2px solid var(--brand);background:var(--brand-soft);color:var(--brand);border-radius:6px 6px 0 0;font-weight:700;text-align:center}
+.qtext .n{flex:none;color:var(--brand);font-variant-numeric:tabular-nums}
 .choices{display:flex;flex-direction:column;gap:8px}
-.choice{display:flex;align-items:center;gap:12px;text-align:left;border:1.5px solid var(--line);background:var(--surface);border-radius:10px;padding:12px 14px;font-size:16px}
-.choice p{margin:0}
-.choice .dot{width:20px;height:20px;border-radius:50%;border:2px solid var(--muted);flex:none}
-.choice[aria-checked="true"]{border-color:var(--brand);background:var(--brand-soft)}
+.choice{display:flex;align-items:center;gap:10px;text-align:left;border:1.5px solid var(--line);background:var(--surface);border-radius:10px;padding:11px 14px;font-weight:700}
+.choice.tf{letter-spacing:.03em}
+.choice .dot{width:18px;height:18px;border-radius:50%;border:2px solid var(--muted);flex:none}
+.choice .key{flex:none;min-width:26px;height:26px;border-radius:6px;background:var(--bg);display:grid;place-items:center;font-size:13px;font-weight:700;color:var(--muted)}
+.choice .txt{font-weight:400;line-height:1.3}
+.choice[aria-checked="true"]{border-color:var(--brand);background:var(--brand-soft);color:var(--brand)}
 .choice[aria-checked="true"] .dot{border-color:var(--brand);background:radial-gradient(circle,var(--brand) 45%,transparent 50%)}
-.choice.right{border-color:var(--good);background:var(--good-soft)}
-.choice.right .dot{border-color:var(--good);background:radial-gradient(circle,var(--good) 45%,transparent 50%)}
-.choice.wrong{border-color:var(--bad);background:var(--bad-soft)}
-.choice.wrong .dot{border-color:var(--bad);background:radial-gradient(circle,var(--bad) 45%,transparent 50%)}
-.fb{border-radius:10px;padding:12px 14px;font-size:15px;display:flex;flex-direction:column;gap:4px}
-.fb.ok{background:var(--good-soft)} .fb.no{background:var(--bad-soft)}
-.fb b{font-size:15px} .fb.ok b{color:var(--good)} .fb.no b{color:var(--bad)}
-.fb p{margin:0}
-.btnrow{display:flex;gap:8px;flex-wrap:wrap}
-.btn{border:0;border-radius:10px;background:var(--brand);color:var(--brand-ink);font-weight:700;padding:12px 18px;font-size:16px}
-.btn:disabled{opacity:.45}
-.btn.ghost{background:transparent;color:var(--brand);border:1.5px solid var(--brand)}
-.btn.big{width:100%;padding:15px 18px;font-size:17px}
+.choice[aria-checked="true"] .key{background:var(--brand);color:var(--brand-ink)}
+.choice.right{border-color:var(--good)} .choice.right .key{background:var(--good);color:var(--surface)}
+.picked{font-size:13px;color:var(--muted)}
+.notes-title{font-size:13px;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.05em}
+.gap{font-size:17px;line-height:2}
+.gap .n{color:var(--brand);font-weight:700}
+.gap .other{color:var(--muted);font-weight:700;white-space:nowrap}
+.gap input{font:inherit;font-weight:700;width:10em;max-width:100%;border:0;border-bottom:2px solid var(--brand);background:var(--brand-soft);color:var(--ink);padding:2px 8px;border-radius:6px 6px 0 0}
+.gap input:disabled{opacity:1;-webkit-text-fill-color:var(--ink)}
+.qfoot{flex:none;display:flex;gap:8px;padding-block:10px;border-top:1px solid var(--line)}
+.qfoot .sbtn,.row .sbtn{flex:1;height:44px;border-radius:10px;border:1.5px solid var(--line);background:var(--surface);font-weight:700}
+.qfoot .sbtn.pri,.row .sbtn.pri{background:var(--brand);border-color:var(--brand);color:var(--brand-ink)}
+.qfoot .sbtn:disabled{opacity:.45}
 
-/* flashcards */
-.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px}
-.flash{perspective:900px;border:0;padding:0;background:transparent;min-height:170px;text-align:center}
-.flash .in{position:relative;display:grid;width:100%;height:100%;min-height:132px;transition:transform .5s;transform-style:preserve-3d}
-.flash[aria-pressed="true"] .in{transform:rotateY(180deg)}
-.flash .face{grid-area:1/1;position:relative;backface-visibility:hidden;-webkit-backface-visibility:hidden;border-radius:14px;padding:18px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px}
-.flash .front{background:var(--brand);color:var(--brand-ink);font-family:var(--f-read);font-size:22px}
-.flash .back{background:var(--surface);border:1.5px solid var(--brand);transform:rotateY(180deg);font-size:14px;line-height:1.4;padding:12px}
-.flash small{font-family:var(--f-ui);font-size:11px;letter-spacing:.08em;text-transform:uppercase;opacity:.75}
-@media (prefers-reduced-motion:reduce){.flash .in{transition:none}}
+/* review */
+.verdict{border-radius:10px;padding:10px 12px;display:flex;flex-direction:column;gap:4px;font-size:15px}
+.verdict.ok{background:var(--good-soft)} .verdict.no{background:var(--bad-soft)} .verdict.half{background:var(--part-soft)}
+.verdict .h{font-weight:700} .verdict.ok .h{color:var(--good)} .verdict.no .h{color:var(--bad)} .verdict.half .h{color:var(--part)}
+.linkbtn{align-self:flex-start;border:1.5px solid var(--brand);color:var(--brand);background:transparent;border-radius:8px;padding:7px 12px;font-weight:700;font-size:14px}
 
-/* process */
-.proc-top{display:flex;justify-content:space-between;align-items:center;gap:10px}
-.proc-dots{display:flex;gap:6px}
-.proc-dots i{width:8px;height:8px;border-radius:50%;background:var(--line)}
-.proc-dots i.on{background:var(--brand);width:22px;border-radius:4px}
-.proc-step{font-size:13px;font-weight:700;color:var(--muted);font-variant-numeric:tabular-nums}
-.proc-body h3{font-family:var(--f-read);font-weight:600;font-size:21px;margin:0 0 8px;line-height:1.3}
-.proc-body .prose{font-size:17px}
-
-/* sorting */
-.sort-card{border-radius:12px;background:var(--accent-soft);border:1.5px solid var(--accent);padding:16px;font-family:var(--f-read);font-size:17px;line-height:1.5}
-.sort-card.shake{animation:shake .35s}
-@keyframes shake{25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
-@media (prefers-reduced-motion:reduce){.sort-card.shake{animation:none}}
-.piles{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px}
-.pile{border:1.5px dashed var(--brand);background:var(--brand-soft);border-radius:12px;padding:12px;text-align:left;display:flex;flex-direction:column;gap:6px;min-height:64px}
-.pile b{color:var(--brand);font-size:15px}
-.pile .placed{font-size:13px;line-height:1.35;background:var(--surface);border-radius:8px;padding:6px 8px;color:var(--ink)}
-.sort-msg{font-size:15px;min-height:1.5em;color:var(--muted)}
-.sort-msg.no{color:var(--bad)} .sort-msg.ok{color:var(--good)}
-
-/* matching */
-.match{display:flex;flex-direction:column;gap:12px}
-.mrow{display:flex;flex-direction:column;gap:6px;padding:12px;border-radius:10px;border:1.5px solid var(--line)}
-.mrow.right{border-color:var(--good);background:var(--good-soft)} .mrow.wrong{border-color:var(--bad);background:var(--bad-soft)}
-.mrow p{margin:0;font-size:15.5px}
-.mrow select{font:inherit;font-size:16px;padding:10px;border-radius:8px;border:1.5px solid var(--line);background:var(--surface);color:var(--ink);width:100%}
-.mrow .ans{font-size:13px;color:var(--good);font-weight:700}
-
-/* home */
-.cover{display:flex;flex-direction:column;gap:20px}
-.badge{display:inline-flex;align-items:center;gap:10px;font-size:14px;font-weight:700}
-.badge i{width:34px;height:34px;border-radius:8px;background:var(--brand);color:var(--brand-ink);display:grid;place-items:center;font-style:normal;font-size:13px;letter-spacing:.04em}
-.lessons{display:flex;flex-direction:column;gap:10px}
-.lcard{display:grid;grid-template-columns:44px minmax(0,1fr) auto;gap:14px;align-items:center;text-align:left;background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:14px 16px;width:100%}
-.lcard .num{width:40px;height:40px;border-radius:10px;background:var(--brand-soft);color:var(--brand);display:grid;place-items:center;font-weight:700;font-size:16px}
-.lcard .num.done{background:var(--good);color:var(--surface)}
-.lcard b{display:block;font-size:16px;line-height:1.3}
-.lcard small{display:block;font-size:13px;color:var(--muted)}
-.lcard .go{color:var(--brand);font-weight:700;font-size:14px;white-space:nowrap}
-.foot{border-top:1px solid var(--line);padding-top:18px;font-size:14px;color:var(--muted);display:flex;gap:16px;flex-wrap:wrap;justify-content:space-between}
-.foot a{color:var(--brand)}
-
-/* lesson end */
-.next{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:20px;display:flex;flex-direction:column;gap:12px;text-align:center}
-.next small{color:var(--muted);font-size:14px}
-
-/* quiz */
-.score{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
-.score b{font-size:60px;line-height:1;font-variant-numeric:tabular-nums;color:var(--brand)}
+/* start + result */
+.overlay{position:absolute;inset:0;overflow-y:auto;background:var(--bg);padding-block:28px;z-index:5}
+.card{max-width:480px;margin:0 auto;background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:22px;display:flex;flex-direction:column;gap:14px}
+.card h2{font-family:var(--f-read);font-weight:600;font-size:26px;line-height:1.15;margin:0;text-wrap:balance}
+.kick{font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--brand)}
+.facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.fact{background:var(--bg);border-radius:10px;padding:10px;text-align:center}
+.fact b{display:block;font-size:20px;font-variant-numeric:tabular-nums}
+.fact span{font-size:12px;color:var(--muted)}
+.plist{display:flex;flex-direction:column;gap:6px;font-size:15px}
+.plist div{display:grid;grid-template-columns:62px minmax(0,1fr);gap:8px}
+.plist b{color:var(--brand)}
+.card ul{margin:0;padding-left:20px;display:flex;flex-direction:column;gap:4px;font-size:15px}
+.field label{display:block;font-weight:700;font-size:14px;margin-bottom:6px}
+.field input{width:100%;font:inherit;font-size:17px;padding:12px;border:1.5px solid var(--line);border-radius:10px;background:var(--surface);color:var(--ink)}
+.big{height:50px;border:0;border-radius:12px;background:var(--brand);color:var(--brand-ink);font-weight:700;font-size:17px}
+.big:disabled{opacity:.45}
+.hint{font-size:13px;color:var(--muted);margin:0}
+.score{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap}
+.score b{font-size:56px;line-height:1;font-variant-numeric:tabular-nums;color:var(--brand)}
 .score span{font-size:20px;color:var(--muted)}
-.pill{display:inline-flex;align-self:flex-start;align-items:center;border-radius:20px;padding:5px 14px;font-weight:700;font-size:15px}
-.pill.ok{background:var(--good-soft);color:var(--good)} .pill.no{background:var(--bad-soft);color:var(--bad)}
-.qhead{display:flex;justify-content:space-between;align-items:center;gap:12px;font-size:14px;color:var(--muted);font-weight:700}
-.qbar{height:6px;border-radius:3px;background:var(--brand-soft);overflow:hidden}
-.qbar i{display:block;height:100%;background:var(--brand)}
-.review{display:flex;flex-direction:column;gap:10px}
-.rv{display:grid;grid-template-columns:28px minmax(0,1fr);gap:10px;align-items:start;font-size:15px}
-.rv .tick{width:24px;height:24px;font-size:12px}
-.rv .tick.no{background:var(--bad);border-color:var(--bad);color:var(--surface)}
-.rv p{margin:0}
-.fn{display:flex;flex-direction:column;align-items:center;gap:4px}
-.fn-row{border-radius:12px;padding:12px 16px;display:flex;flex-direction:column;gap:2px;text-align:center;color:#fff}
-.fn-row b{font-size:16px} .fn-row span{font-size:14px;line-height:1.4;opacity:.95}
-.fn-row.f0{width:100%;background:#4D7FB0}.fn-row.f1{width:90%;background:#2F679E}.fn-row.f2{width:80%;background:#02437E}.fn-row.f3{width:70%;background:#C25E1F}
-.fn-arrow{font-weight:700;color:var(--brand);line-height:1}
-@media (max-width:420px){.fn-row.f1{width:94%}.fn-row.f2{width:88%}.fn-row.f3{width:82%}}
-.anat{font-family:var(--f-read);font-size:17px;line-height:1.9}
-.anat mark,.anat-key mark{border-radius:4px;padding:1px 3px;color:#152033;-webkit-box-decoration-break:clone;box-decoration-break:clone}
-.anat mark i,.anat-key mark i{font-style:normal;font-family:var(--f-ui);font-weight:700;font-size:11px;background:#152033;color:#fff;border-radius:4px;padding:0 5px;margin-right:5px;vertical-align:2px}
-mark.a0{background:#FFD8B8} mark.a1{background:#FBE7A6} mark.a2{background:#BFE6D5} mark.a3{background:#CFE0F5}
-.anat-key{display:flex;flex-wrap:wrap;gap:8px 14px;font-size:13.5px;color:var(--muted)}
-.anat-key span{display:inline-flex;align-items:center;gap:2px}
-.ww{display:flex;flex-direction:column;gap:8px}
-.ww-row{display:grid;grid-template-columns:36px minmax(0,1fr);gap:12px;align-items:start;border-radius:12px;padding:12px 14px}
-.ww-row.mine{background:#CFE0F5} .ww-row.theirs{background:#FFD8B8}
-.ww-n{width:32px;height:32px;border-radius:50%;display:grid;place-items:center;font-weight:700;color:#fff;background:#02437E}
-.ww-row.theirs .ww-n{background:#C25E1F}
-.ww-row small{display:block;font-size:11.5px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:#3A4A60}
-.ww-row b{display:block;font-size:16px;color:#152033;margin:2px 0} .ww-row span{font-size:14px;color:#3A4A60;line-height:1.4}
-.ww-bar{display:flex;gap:3px;margin-top:10px;border-radius:8px;overflow:hidden;font-size:12px;font-weight:700;text-align:center}
-.ww-bar span{padding:6px 0;color:#fff;background:#02437E} .ww-bar span.theirs{background:#C25E1F}
-.pf{display:flex;flex-direction:column;gap:6px;border-left:4px solid #02437E;padding-left:10px}
-.pf-row{border-radius:10px;padding:10px 14px;background:#fff;border:1px solid #D5DFEB}
-.pf-row small{display:block;font-size:11.5px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:#5A6B80}
-.pf-row span{font-family:var(--f-read);font-size:16px;line-height:1.45;color:#152033}
-.pf-row.frame{background:#02437E;border-color:#02437E} .pf-row.frame small{color:#BFD4EA} .pf-row.frame span{color:#fff}
-.vidlink{display:inline-flex;align-items:center;gap:10px;background:var(--brand);color:var(--brand-ink)!important;text-decoration:none!important;font-weight:700;padding:12px 18px;border-radius:10px;font-family:var(--f-ui);font-size:16px}
-.piles.n3{grid-template-columns:1fr}
-.ww-row .ww-n{color:#fff;font-size:15px}
-.mir{display:flex;flex-direction:column;gap:18px}
-.mir-col{display:flex;flex-direction:column;align-items:center;gap:5px;background:#fff;border:1px solid #D5DFEB;border-radius:12px;padding:14px 10px}
-.mir-h{font-size:15px;color:#02437E;margin-bottom:4px}
-.mir-row{border-radius:8px;padding:9px 10px;text-align:center;font-weight:700;font-size:14px;line-height:1.3;color:#fff}
-.mir-row.m0{background:#9DB7CF;color:#152033}.mir-row.m1{background:#4D7FB0}.mir-row.m2{background:#2F679E}.mir-row.m3{background:#C25E1F}
-.mir-row.c0{background:#C25E1F}.mir-row.c1{background:#2F679E}.mir-row.c2{background:#4D7FB0}.mir-row.c3{background:#9DB7CF;color:#152033}
-.mir-col p{margin:6px 0 0;font-size:13.5px;color:#5A6B80;text-align:center;font-style:italic}
-.defq p{font-family:var(--f-read);font-size:18px;line-height:1.7;margin:0 0 8px;color:#152033}
-.defq mark{border-radius:4px;padding:1px 4px;color:#152033;font-weight:700}
-.srcl{display:flex;flex-direction:column;gap:5px}
-.srcl-row{display:grid;grid-template-columns:118px minmax(0,1fr);border-radius:10px;overflow:hidden;background:#fff;border:1px solid #D5DFEB}
-.srcl-row b{background:#02437E;color:#fff;padding:10px 12px;font-size:14px;display:flex;align-items:center}
-.srcl-row span{padding:10px 12px;font-size:14px;line-height:1.35;color:#3A4A60;display:flex;align-items:center}
-.tools{display:flex;flex-direction:column;gap:8px}
-.tool{background:#fff;border:1px solid #D5DFEB;border-left:5px solid #02437E;border-radius:10px;padding:12px 14px;display:flex;flex-direction:column;gap:2px}
-.tool.open{border-left-color:#C25E1F}
-.tool b{font-size:16px;color:#152033;margin-bottom:4px}
-.tool small{font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:#5A6B80;margin-top:4px}
-.tool span{font-size:14px;line-height:1.4;color:#3A4A60}
-.craap{display:flex;flex-direction:column;gap:6px}
-.cr-row{display:grid;grid-template-columns:48px minmax(0,1fr);gap:12px;align-items:center;background:#fff;border:1px solid #D5DFEB;border-radius:12px;padding:10px 12px}
-.cr-l{width:44px;height:44px;border-radius:10px;background:#02437E;color:#fff;font-weight:800;font-size:22px;display:grid;place-items:center}
-.cr-row b{display:block;font-size:15.5px;color:#152033} .cr-row div span{font-size:14px;line-height:1.4;color:#3A4A60}
-.cmp{display:flex;flex-direction:column;gap:8px}
-.cmp-card{background:#fff;border:1px solid #D5DFEB;border-top:5px solid #02437E;border-radius:12px;padding:12px 14px}
-.cmp-card small{display:block;font-size:11.5px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:#02437E;margin-bottom:4px}
-.cmp-card p{margin:6px 0;font-size:14.5px;line-height:1.45;color:#3A4A60}
-.ex{font-family:var(--f-read);font-size:16px!important;color:#152033!important;background:#F3F6FA;border-radius:8px;padding:8px 10px;overflow-wrap:anywhere}
-.cmp-link{text-align:center;font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:#C25E1F}
-.tool .ex{margin:4px 0 6px}
-.refx{overflow-wrap:anywhere}
-mark.a4{background:#E3D4F3}
-.parts mark{border-radius:6px;padding:4px 5px;display:inline-block;line-height:1}
-.parts mark i{font-style:normal;font-family:var(--f-ui);font-weight:700;font-size:12px;background:#152033;color:#fff;border-radius:4px;padding:1px 6px;display:inline-block}
-.parts{display:flex;flex-direction:column;gap:8px;margin-top:10px}
-.part{display:grid;grid-template-columns:34px minmax(0,1fr);gap:10px;align-items:start}
-.part b{display:block;font-size:15px;color:#152033} .part span{font-size:14px;line-height:1.4;color:#3A4A60}
-.pat{font-size:15px;line-height:1.5;overflow-wrap:anywhere} .pat b{display:inline-block;min-width:66px;color:#02437E}
-.readtask{background:#FDEBDD;border-radius:14px;padding:14px 16px}
-.readtask b{display:block;font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:#C25E1F;margin-bottom:4px}
-.readtask p{margin:0;font-size:15.5px;line-height:1.5;color:#3A4A60}
-.reading{background:#fff;border:1px solid #D5DFEB;border-radius:14px;padding:18px 18px 8px}
-.reading h2{font-family:var(--f-read);font-size:22px;line-height:1.25;margin:0 0 12px;color:#152033}
-.reading p{font-family:var(--f-read);font-size:17.5px;line-height:1.75;color:#152033;margin:0 0 14px}
-.vw{all:unset;cursor:pointer;font-weight:700;color:#02437E;text-decoration:underline dotted #02437E 2px;text-underline-offset:4px;-webkit-tap-highlight-color:transparent}
-.vw:focus-visible{outline:2px solid #02437E;outline-offset:2px;border-radius:3px}
-.vw[aria-expanded="true"]{text-decoration-style:solid}
-.vw.demo{cursor:default}
-.nw{white-space:nowrap}
-.vm{display:block;margin:4px 0 6px;font-family:var(--f-ui);font-weight:500;font-size:14px;line-height:1.4;color:#152033;background:#CFE0F5;border-radius:8px;padding:6px 10px}
-.split{display:flex;flex-direction:column;gap:10px;min-height:420px}
-.split-text{flex:0 0 46%;overflow-y:auto;-webkit-overflow-scrolling:touch;border:2px solid #02437E;border-radius:14px;background:#fff;padding:0 16px 4px;position:relative}
-.split-tag{position:sticky;top:0;z-index:1;background:#fff;margin:0 -16px 6px;padding:8px 16px 6px;border-bottom:1px solid #D5DFEB;font-family:var(--f-ui);font-size:11.5px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:#02437E}
-.split-text .reading{border:0;padding:4px 0 0;background:none}
-.split-text .reading h2{font-size:19px;margin-bottom:8px}
-.split-text .reading p{font-size:16px;line-height:1.65;margin-bottom:12px}
-.split-text .vw{cursor:text;text-decoration-style:solid}
-.split-q{flex:1 1 auto;overflow-y:auto;-webkit-overflow-scrolling:touch;min-height:0}
-.split-q .act{margin-top:10px}
-@media (min-width:900px){.split{flex-direction:row}.split-text{flex:0 0 50%}.split-q{padding-right:4px}}
+.band{display:inline-flex;align-items:center;gap:6px;background:var(--brand);color:var(--brand-ink);border-radius:20px;padding:4px 12px;font-weight:700;font-size:15px}
+.pscores{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.pscores div{background:var(--bg);border-radius:10px;padding:8px;text-align:center}
+.pscores b{display:block;font-size:18px;font-variant-numeric:tabular-nums}
+.pscores span{font-size:12px;color:var(--muted)}
+.confirm{background:var(--bg);border-radius:10px;padding:12px;display:flex;flex-direction:column;gap:10px;font-size:15px}
+.row{display:flex;gap:8px;flex-wrap:wrap}
+.row .sbtn{min-width:120px}
+.toast{position:fixed;left:50%;bottom:calc(20px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:10px;font-weight:700;font-size:14px;z-index:20}
+#copyArea{width:100%;font:inherit;font-size:14px;border:1px solid var(--line);border-radius:8px;padding:8px;background:var(--bg);color:var(--ink);resize:none}
 
-.qsec{font-family:var(--f-ui);font-size:13.5px;font-weight:600;color:#3A4A60;background:#EEF4FB;border-radius:8px;padding:8px 12px;margin-top:10px;line-height:1.4}
-.qnote{font-family:var(--f-ui)!important;font-size:12px!important;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:#5A6B80!important;margin:0 0 4px!important}
-.choices.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
-.choices.grid .choice{justify-content:center;padding:12px 6px}
-.passage .byline{font-style:italic;color:#3A4A60}
-.passage .para{display:grid;grid-template-columns:30px minmax(0,1fr);gap:6px}
-.plet{font-family:var(--f-ui);font-weight:800;color:#02437E;font-size:16px;padding-top:3px}
-.passage .foot p{font-family:var(--f-ui)!important;font-size:13px!important;line-height:1.45!important;color:#5A6B80!important;margin:0 0 6px!important}
-.passage .foot{border-top:1px solid #D5DFEB;padding-top:10px;margin-top:6px}
-.bandbox{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:6px 0}
-.bandbox div{background:#02437E;color:#fff;border-radius:12px;padding:12px 14px}
-.bandbox small{display:block;font-size:12px;color:#BFD4EA;font-weight:600}
-.bandbox b{font-size:28px}
-.bandtable{margin:4px 0 8px;font-size:14px}
-.bandtable summary{cursor:pointer;color:#02437E;font-weight:700}
-.bandtable table{border-collapse:collapse;margin-top:8px;width:100%;max-width:320px}
-.bandtable th,.bandtable td{border:1px solid #D5DFEB;padding:4px 10px;text-align:left}
-.blank{display:inline-block;width:90px;border-bottom:2px solid #02437E;margin:0 4px;vertical-align:-2px}
-.limit{display:inline-block;font-family:var(--f-ui);font-size:12px;font-weight:700;color:#C25E1F;margin-top:6px}
+@media (min-width:900px){
+  .main{flex-direction:row}
+  .divider{display:none}
+  .qpanel{height:auto;width:42%;border-left:1px solid var(--line)}
+  .chips{padding-top:14px}
+  .tab{flex:0 1 180px}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+.choices.lgrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr))}
+.lgrid .choice{justify-content:center;padding:11px 6px}
+.lgrid .choice .txt{display:none}
+.subnote{font-size:14px;font-weight:700;color:var(--ink);margin-bottom:-6px}
+#saveStatus{font-size:12px;padding:6px 8px;white-space:nowrap}
+@media (max-width:420px){.tools .ibtn{min-width:32px;padding:0 6px}}
 </style>
 </head>
 <body>
-<header class="bar">
-  <div class="bar-in gut">
-    <button class="menu-btn" id="menuBtn" aria-expanded="false" aria-controls="drawer"><i></i>Lessons</button>
-    <div class="bar-title"><span id="barKick">Course</span><b id="barTitle">Final Reading Test</b></div>
-    <div class="prog" aria-live="polite"><b id="progPct">0%</b>complete</div>
+
+<header class="bar gut">
+  <div class="ttl"><span>Reading · 60 min</span><b id="barTitle">The thylacine</b></div>
+  <div class="tools" id="tools" hidden>
+    <button class="ibtn" id="fsDown" aria-label="Smaller text">A−</button>
+    <button class="ibtn" id="fsUp" aria-label="Larger text">A+</button>
   </div>
-  <div class="progline"><i id="progLine"></i></div>
+  <button class="linkbtn" id="saveStatus" aria-live="polite">Loading…</button>
+  <div class="timer" id="timer" hidden>60:00</div>
 </header>
-<div class="scrim" id="scrim" hidden></div>
-<nav class="drawer" id="drawer" aria-label="Course contents" hidden></nav>
-<main class="gut" id="main"></main>
+
+<nav class="tabs gut" id="tabs" role="tablist" aria-label="Test parts" hidden></nav>
+
+<main class="main" id="main">
+  <section class="passage gut" id="passage" aria-label="Reading passage">
+<article class="ptext" data-part="1"><h1>The thylacine</h1><p class="src">Reading Passage 1 · Questions 1–13</p><div class="para"><span class="lt blank"></span><p>The extinct thylacine, also known as the Tasmanian tiger, was a marsupial* that bore a superficial resemblance to a dog. Its most distinguishing feature was the 13-19 dark brown stripes over its back, beginning at the rear of the body and extending onto the tail. The thylacine’s average nose-to-tail length for adult males was 162.6 cm, compared to 153.7 cm for females.</p></div><div class="para"><span class="lt blank"></span><p>The thylacine appeared to occupy most types of terrain except dense rainforest, with open eucalyptus forest thought to be its prime habitat. In terms of feeding, <span class="ev" data-q="1">it was exclusively carnivorous</span>, and its stomach was muscular with an ability to distend so that it could eat large amounts of food at one time, probably an adaptation to compensate for long periods when hunting was unsuccessful and food scarce. The thylacine was not a fast runner and probably caught its prey by exhausting it during a long pursuit. During long-distance chases, thylacines were likely to have <span class="ev" data-q="2">relied more on scent than any other sense</span>. They emerged to hunt during the evening, night and early morning and tended to retreat to the hills and forest for shelter during the day. Despite the common name 'tiger', the thylacine had a shy, nervous temperament. Although mainly nocturnal, it was sighted moving during the day and some individuals were even recorded basking in the sun.</p></div><div class="para"><span class="lt blank"></span><p>The thylacine had an extended breeding season from winter to spring, with indications that some breeding took place throughout the year. The thylacine, like all marsupials, was tiny and hairless when born. <span class="ev" data-q="3">Newborns crawled into the pouch on the belly of their mother</span>, and attached themselves to one of the four teats, remaining there for up to three months. When old enough to leave the pouch, the young stayed in a lair such as a deep rocky cave, well-hidden nest or hollow log, whilst the mother hunted.</p></div><div class="para"><span class="lt blank"></span><p>Approximately 4,000 years ago, the thylacine was widespread throughout New Guinea and most of mainland Australia, as well as the island of Tasmania. The most recent, well-dated occurrence of a thylacine on the mainland is <span class="ev" data-q="4">a carbon-dated fossil from Murray Cave in Western Australia, which is around 3,100 years old</span>. Its extinction coincided closely with the arrival of wild dogs called dingoes in Australia and a similar predator in New Guinea. Dingoes never reached Tasmania, and most scientists see this as the main reason for the thylacine’s survival there.</p></div><div class="para"><span class="lt blank"></span><p>The dramatic decline of the thylacine in Tasmania, which <span class="ev" data-q="6">began in the 1830s and continued for a century, is generally attributed to the relentless efforts of sheep farmers and bounty hunters** with shotguns</span>. While this determined campaign undoubtedly played a large part, it is likely that various other factors also contributed to the decline and eventual extinction of the species. These include competition with wild dogs introduced by European settlers, <span class="ev" data-q="5">loss of habitat along with the disappearance of prey species</span>, and a distemper-like disease which may also have affected the thylacine.</p></div><div class="para"><span class="lt blank"></span><p><span class="ev" data-q="7">There was only one successful attempt to breed a thylacine in captivity, at Melbourne Zoo in 1899</span>. This was despite the large numbers that went through some zoos, particularly London Zoo and Tasmania’s Hobart Zoo. <span class="ev" data-q="8">The famous naturalist John Gould foresaw the thylacine’s demise</span> when he published his <em>Mammals of Australia</em> between 1848 and 1863, writing, 'The numbers of this singular animal will speedily diminish, extermination will have its full sway, and it will then, like the wolf of England and Scotland, be recorded as an animal of the past.'</p></div><div class="para"><span class="lt blank"></span><p>However, there seems to have been little public pressure to preserve the thylacine, <span class="ev" data-q="9">nor was much concern expressed by scientists at the decline of this species in the decades that followed. A notable exception was T.T. Flynn</span>, Professor of Biology at the University of Tasmania. In 1914, he was sufficiently concerned about the scarcity of the thylacine <span class="ev" data-q="10">to suggest that some should be captured and placed on a small island</span>. But it was not until 1929, <span class="ev" data-q="11">with the species on the very edge of extinction</span>, that Tasmania’s Animals and Birds Protection Board passed a motion protecting thylacines only for the month of December, which was thought to be their prime breeding season. The last known wild thylacine to be killed was shot by a farmer in the north-east of Tasmania in 1930, <span class="ev" data-q="12">leaving just captive specimens</span>. Official protection of the species by the Tasmanian government was introduced in July 1936, 59 days before the last known individual died in Hobart Zoo on 7th September, 1936.</p></div><div class="para"><span class="lt blank"></span><p><span class="ev" data-q="13">There have been numerous expeditions and searches for the thylacine over the years</span>, none of which has produced definitive evidence that thylacines still exist. The species was declared extinct by the Tasmanian government in 1986.</p></div><p class="src">* <b>marsupial:</b> a mammal, such as a kangaroo, whose young are born incompletely developed and are typically carried and suckled in a pouch on the mother’s belly</p><p class="src">** <b>bounty hunters:</b> people who are paid a reward for killing a wild animal</p></article>
+<article class="ptext" data-part="2" hidden><h1>Palm oil</h1><p class="src">Reading Passage 2 · Questions 14–26 · The passage has eight paragraphs, A–H.</p><div class="para"><span class="lt">A</span><p>Palm oil is an edible oil derived from the fruit of the African oil palm tree, and is currently the most consumed vegetable oil in the world. <span class="ev" data-q="16">It’s almost certainly in the soap we wash with in the morning, the sandwich we have for lunch, and the biscuits we snack on during the day</span>. Why is palm oil so attractive for manufacturers? Primarily because its unique properties – such as <span class="ev" data-q="23">remaining solid at room temperature</span> – make it an ideal ingredient for long-term preservation, allowing many packaged foods on supermarket shelves to have 'best before' dates of months, even years, into the future.</p></div><div class="para"><span class="lt">B</span><p>Many farmers have seized the opportunity to maximise the planting of oil palm trees. Between 1990 and 2012, the global land area devoted to growing oil palm trees <span class="ev" data-q="18">grew from 6 to 17 million hectares</span>, now accounting for around ten percent of total cropland in the entire world. From a mere two million tonnes of palm oil being produced annually globally 50 years ago, there are now around 60 million tonnes produced every single year, a figure looking likely to double or even triple by the middle of the century.</p></div><div class="para"><span class="lt">C</span><p>However, there are multiple reasons why conservationists cite the rapid spread of oil palm plantations as a major concern. There are countless news stories of deforestation, habitat destruction and dwindling species populations, all as a direct result of land clearing to establish oil palm tree monoculture on an industrial scale, particularly in Malaysia and Indonesia. Endangered species – <span class="ev" data-q="20 24">most famously the Sumatran orangutan, but also rhinos, elephants, tigers</span>, and numerous other fauna – have suffered from the unstoppable spread of oil palm plantations.</p></div><div class="para"><span class="lt">D</span><p>'Palm oil is surely one of the greatest threats to global biodiversity,' declares Dr Farnon Ellwood of the University of the West of England, Bristol. 'Palm oil is replacing rainforest, and rainforest is where all the species are. That’s a problem.' This has led to some radical questions among environmentalists, such as whether consumers should try to boycott palm oil entirely.</p></div><div class="para"><span class="lt blank"></span><p>Meanwhile Bhavani Shankar, Professor at London’s School of Oriental and African Studies, argues, 'It’s easy to say that palm oil is the enemy and we should be against it. It makes for a more dramatic story, and it’s very intuitive. But given the complexity of the argument, I think a much more nuanced story is closer to the truth.'</p></div><div class="para"><span class="lt">E</span><p>One response to the boycott movement has been the argument for the vital role palm oil plays in <span class="ev" data-q="19">lifting many millions of people in the developing world out of poverty</span>. Is it desirable to have palm oil boycotted, replaced, eliminated from the global supply chain, given how many low-income people in developing countries depend on it for their livelihoods? How best to strike a utilitarian balance between these competing factors has become a serious bone of contention.</p></div><div class="para"><span class="lt">F</span><p>Even the deforestation argument isn’t as straightforward as it seems. Oil palm plantations produce at least four and potentially up to ten times more oil per hectare than soybean, rapeseed, sunflower or other competing oils. That immensely high yield – which is predominantly what makes it so profitable – <span class="ev" data-q="14">is potentially also an ecological benefit</span>. If ten times more palm oil can be produced from a patch of land than any competing oil, then ten times more land would need to be cleared in order to produce the same volume of oil from that competitor.</p></div><div class="para"><span class="lt blank"></span><p>As for the question of carbon emissions, the issue really depends on what oil palm trees are replacing. Crops vary in the degree to which they sequester carbon – in other words, the amount of carbon they capture from the atmosphere and store within the plant. The more carbon a plant sequesters, the more it reduces the effect of climate change. As Shankar explains: '[Palm oil production] actually sequesters more carbon in some ways than other alternatives. [...] Of course, if you’re cutting down virgin forest it’s terrible – that’s what’s happening in Indonesia and Malaysia, it’s been allowed to get out of hand. But if it’s replacing rice, for example, it might actually sequester more carbon.'</p></div><div class="para"><span class="lt">G</span><p><span class="ev" data-q="15">The industry is now regulated by a group called the Roundtable on Sustainable Palm Oil (RSPO)</span>, consisting of palm growers, retailers, product manufacturers, and other interested parties. Over the past decade or so, <span class="ev" data-q="21">an agreement has gradually been reached regarding standards</span> that producers of palm oil have to meet in order for their product to be regarded as officially 'sustainable'. The RSPO insists upon no virgin forest clearing, <span class="ev" data-q="21">transparency</span> and <span class="ev" data-q="25">regular assessment of carbon stocks</span>, among other criteria. Only once these requirements are fully satisfied is the oil allowed to be sold as certified sustainable palm oil (CSPO). Recent figures show that the RSPO now certifies around 12 million tonnes of palm oil annually, equivalent to roughly 21 percent of the world’s total palm oil production.</p></div><div class="para"><span class="lt">H</span><p>There is even hope that oil palm plantations might not need to be such sterile monocultures, or 'green deserts', as Ellwood describes them. New research at Ellwood’s lab hint at one plant which might make all the difference. <span class="ev" data-q="17">The bird’s nest fern</span> (<em>Asplenium nidus</em>) grows on trees in an epiphytic fashion (meaning it’s dependent on the tree only for support, not for nutrients), and is native to many tropical regions, where as a keystone species it performs a vital ecological role. Ellwood believes that reintroducing the bird’s nest fern into oil palm plantations could potentially <span class="ev" data-q="26">allow these areas to recover their biodiversity</span>, providing a home for all manner of species, from fungi and bacteria, to invertebrates such as insects, amphibians, reptiles and even mammals.</p></div></article>
+<article class="ptext" data-part="3" hidden><h1>Building the Skyline: The Birth and Growth of Manhattan’s Skyscrapers</h1><p class="src"><i>Katharine L. Shester reviews a book by Jason Barr about the development of New York City</i></p><p class="src">Reading Passage 3 · Questions 27–40</p><div class="para"><span class="lt blank"></span><p>In <em>Building the Skyline</em>, Jason Barr takes the reader through a detailed history of New York City. <span class="ev" data-q="27">The book combines geology, history, economics, and a lot of data</span> to explain why business clusters developed where they did and how the early decisions of workers and firms shaped the skyline we see today. <em>Building the Skyline</em> is organized into two distinct parts. The first is primarily historical and addresses New York’s settlement and growth from 1609 to 1900; the second deals primarily with the 20th century and is a compilation of chapters commenting on different aspects of New York’s urban development. The tone and organization of the book changes somewhat between the first and second parts, as the latter chapters incorporate aspects of Barr’s related research papers.</p></div><div class="para"><span class="lt blank"></span><p>Barr begins chapter one by taking the reader on a 'helicopter time-machine' ride – <span class="ev" data-q="32">giving a fascinating account of how the New York landscape in 1609 might have looked from the sky</span>. He then moves on to a subterranean walking tour of the city, indicating the location of rock and water below the subsoil, before taking the reader back to the surface. His love of the city comes through as he describes various fun facts about the location of the New York residence of early 19th-century vice-president Aaron Burr as well as a number of legends about the city.</p></div><div class="para"><span class="lt blank"></span><p>Chapters two and three take the reader up to the Civil War (1861-1865), with chapter two focusing on the early development of land and the implementation of a grid system in 1811. Chapter three focuses on land use before the Civil War. Both chapters are informative and well researched and <span class="ev" data-q="33">set the stage for the economic analysis that comes later in the book</span>. I would have liked Barr to expand upon his claim that existing tenements* prevented skyscrapers in certain neighborhoods because 'likely no skyscraper developer was interested in performing the necessary "slum clearance"'. Later in the book, Barr makes the claim that the depth of bedrock** was not a limiting factor for developers, as foundation costs were a small fraction of the cost of development. <span class="ev" data-q="28">At first glance, it is not obvious why slum clearance would be limiting, while more expensive foundations would not</span>.</p></div><div class="para"><span class="lt blank"></span><p>Chapter four focuses on immigration and the location of neighborhoods and tenements in the late 19th century. Barr identifies four primary immigrant enclaves and <span class="ev" data-q="34">analyses their locations in terms of the amenities available in the area</span>. Most of these enclaves were located on the least valuable land, <span class="ev" data-q="35">between the industries located on the waterfront and the wealthy neighborhoods bordering Central Park</span>.</p></div><div class="para"><span class="lt blank"></span><p>Part two of the book begins with a discussion of the economics of skyscraper height. In chapter five, Barr distinguishes between engineering height, economic height, and developer height – where engineering height is the tallest building that can be safely made at a given time, economic height is the height that is most efficient from society’s point of view, and developer height is the actual height chosen by the developer, who is attempting to maximize return on investment.</p></div><div class="para"><span class="lt blank"></span><p>Chapter five also has an interesting discussion of the technological advances that led to the construction of skyscrapers. For example, the introduction of iron and steel skeletal frames made thick, load-bearing walls unnecessary, expanding the usable square footage of buildings and increasing the use of windows and availability of natural light. Chapter six then presents data on building height throughout the 20th century and uses regression analysis to 'predict' building construction. While less technical than the research paper on which the chapter is based, <span class="ev" data-q="29">it is probably more technical than would be preferred by a general audience</span>.</p></div><div class="para"><span class="lt blank"></span><p>Chapter seven tackles the 'bedrock myth', the assumption that the absence of bedrock close to the surface <span class="ev" data-q="36">between Downtown and Midtown New York</span> is the reason for skyscrapers not being built between the two urban centers. Rather, Barr argues that while deeper bedrock does increase foundation costs, <span class="ev" data-q="37">these costs were neither prohibitively high</span> nor were they large <span class="ev" data-q="38">compared to the overall cost of building a skyscraper</span>. What I enjoyed the most about this chapter was Barr’s discussion of how foundations are actually built. He describes the use of caissons, which <span class="ev" data-q="39">enable workers to dig down for considerable distances</span>, often below the water table, until they reach bedrock. Barr’s thorough technological history discusses not only how caissons work, <span class="ev" data-q="40">but also the dangers involved</span>. While this chapter references empirical research papers, it is a relatively easy read.</p></div><div class="para"><span class="lt blank"></span><p>Chapters eight and nine focus on the birth of Midtown and the building boom of the 1920s. Chapter eight contains lengthy discussions of urban economic theory that <span class="ev" data-q="30">may serve as a distraction to readers primarily interested in New York</span>. However, they would be well-suited for undergraduates learning about the economics of cities. In the next chapter, Barr considers two of the primary explanations for the building boom of the 1920s – the first being exuberance, and the second being financing. He uses data to assess the viability of these two explanations and finds that supply and demand factors explain much of the development of the 1920s; though it enabled the boom, cheap credit was not, he argues, the primary cause.</p></div><div class="para"><span class="lt blank"></span><p>In the final chapter (chapter 10), Barr discusses another of his empirical papers that estimates Manhattan land values from the mid-19th century to the present day. <span class="ev" data-q="31">The data work that went into these estimations is particularly impressive</span>. Toward the end of the chapter, Barr assesses 'whether skyscrapers are a cause or an effect of high land values'. He finds that changes in land values predict future building height, but the reverse is not true. The book ends with an epilogue, in which Barr discusses the impact of climate change on the city and makes policy suggestions for New York going forward.</p></div><p class="src">* <b>a tenement:</b> a multi-occupancy building of any sort, but particularly a run-down apartment building or slum building</p><p class="src">** <b>bedrock:</b> the solid, hard rock in the ground that lies under a loose layer of soil</p></article>
+  </section>
+
+  <div class="divider" id="divider" role="separator" aria-orientation="horizontal" aria-label="Drag to resize the question panel" tabindex="0"><i></i></div>
+
+  <section class="qpanel" id="qpanel" aria-label="Questions">
+    <div class="chips gut" id="chips"></div>
+    <div class="qbody gut" id="qbody"></div>
+    <div class="qfoot gut" id="qfoot"></div>
+  </section>
+
+  <div class="overlay gut" id="overlay"></div>
+</main>
 
 <script>
-(function(){
-const C = {"title": "IELTS Academic Reading: Final Practice Test", "description": "A full IELTS Academic Reading test: three passages and 40 questions. Each passage is a separate part, so you can do them in one sitting or one at a time. The passage stays on screen while you answer. When you finish all three, you get your total out of 40 and an estimated band score.", "lessons": [], "bands": [[39, 9], [37, 8.5], [35, 8], [33, 7.5], [30, 7], [27, 6.5], [23, 6], [19, 5.5], [15, 5], [13, 4.5], [10, 4], [8, 3.5], [6, 3], [4, 2.5]], "exam": true, "parts": [{"id": "passage-1", "kind": "Passage 1", "title": "The thylacine", "rng": "1–13", "intro": "<div class=\"readtask\"><b>Reading Passage 1</b><p>You should spend about 20 minutes on Questions 1–13. The passage stays on screen while you answer: scroll it to find the information you need.</p></div>", "reading": "<article class=\"reading passage\"><h2>The thylacine</h2><p>The extinct thylacine, also known as the Tasmanian tiger, was a marsupial* that bore a superficial resemblance to a dog. Its most distinguishing feature was the 13-19 dark brown stripes over its back, beginning at the rear of the body and extending onto the tail. The thylacine’s average nose-to-tail length for adult males was 162.6 cm, compared to 153.7 cm for females.</p><p>The thylacine appeared to occupy most types of terrain except dense rainforest, with open eucalyptus forest thought to be its prime habitat. In terms of feeding, it was exclusively carnivorous, and its stomach was muscular with an ability to distend so that it could eat large amounts of food at one time, probably an adaptation to compensate for long periods when hunting was unsuccessful and food scarce. The thylacine was not a fast runner and probably caught its prey by exhausting it during a long pursuit. During long-distance chases, thylacines were likely to have relied more on scent than any other sense. They emerged to hunt during the evening, night and early morning and tended to retreat to the hills and forest for shelter during the day. Despite the common name 'tiger', the thylacine had a shy, nervous temperament. Although mainly nocturnal, it was sighted moving during the day and some individuals were even recorded basking in the sun.</p><p>The thylacine had an extended breeding season from winter to spring, with indications that some breeding took place throughout the year. The thylacine, like all marsupials, was tiny and hairless when born. Newborns crawled into the pouch on the belly of their mother, and attached themselves to one of the four teats, remaining there for up to three months. When old enough to leave the pouch, the young stayed in a lair such as a deep rocky cave, well-hidden nest or hollow log, whilst the mother hunted.</p><p>Approximately 4,000 years ago, the thylacine was widespread throughout New Guinea and most of mainland Australia, as well as the island of Tasmania. The most recent, well-dated occurrence of a thylacine on the mainland is a carbon-dated fossil from Murray Cave in Western Australia, which is around 3,100 years old. Its extinction coincided closely with the arrival of wild dogs called dingoes in Australia and a similar predator in New Guinea. Dingoes never reached Tasmania, and most scientists see this as the main reason for the thylacine’s survival there.</p><p>The dramatic decline of the thylacine in Tasmania, which began in the 1830s and continued for a century, is generally attributed to the relentless efforts of sheep farmers and bounty hunters** with shotguns. While this determined campaign undoubtedly played a large part, it is likely that various other factors also contributed to the decline and eventual extinction of the species. These include competition with wild dogs introduced by European settlers, loss of habitat along with the disappearance of prey species, and a distemper-like disease which may also have affected the thylacine.</p><p>There was only one successful attempt to breed a thylacine in captivity, at Melbourne Zoo in 1899. This was despite the large numbers that went through some zoos, particularly London Zoo and Tasmania’s Hobart Zoo. The famous naturalist John Gould foresaw the thylacine’s demise when he published his <em>Mammals of Australia</em> between 1848 and 1863, writing, 'The numbers of this singular animal will speedily diminish, extermination will have its full sway, and it will then, like the wolf of England and Scotland, be recorded as an animal of the past.'</p><p>However, there seems to have been little public pressure to preserve the thylacine, nor was much concern expressed by scientists at the decline of this species in the decades that followed. A notable exception was T.T. Flynn, Professor of Biology at the University of Tasmania. In 1914, he was sufficiently concerned about the scarcity of the thylacine to suggest that some should be captured and placed on a small island. But it was not until 1929, with the species on the very edge of extinction, that Tasmania’s Animals and Birds Protection Board passed a motion protecting thylacines only for the month of December, which was thought to be their prime breeding season. The last known wild thylacine to be killed was shot by a farmer in the north-east of Tasmania in 1930, leaving just captive specimens. Official protection of the species by the Tasmanian government was introduced in July 1936, 59 days before the last known individual died in Hobart Zoo on 7th September, 1936.</p><p>There have been numerous expeditions and searches for the thylacine over the years, none of which has produced definitive evidence that thylacines still exist. The species was declared extinct by the Tasmanian government in 1986.</p><div class=\"foot\"><p>* <b>marsupial:</b> a mammal, such as a kangaroo, whose young are born incompletely developed and are typically carried and suckled in a pouch on the mother’s belly</p><p>** <b>bounty hunters:</b> people who are paid a reward for killing a wild animal</p></div></article>", "blurb": "Questions 1–13 · note completion; True / False / Not Given", "questions": [{"t": "fitb", "num": "1", "sec": "Questions 1–5 · Complete the notes. Choose ONE WORD ONLY from the passage.", "limit": "ONE WORD ONLY", "q": "<p class='qnote'>Appearance and behaviour</p><p><strong>1.</strong> ate an entirely ___ diet</p>", "a": ["carnivorous"], "ok": "“In terms of feeding, it was <b>exclusively carnivorous</b>” (paragraph 2). <i>Exclusively</i> = <i>entirely</i>.", "no": "The answer is <b>carnivorous</b>. “In terms of feeding, it was <b>exclusively carnivorous</b>” (paragraph 2). <i>Exclusively</i> = <i>entirely</i>."}, {"t": "fitb", "num": "2", "sec": "Questions 1–5 · Complete the notes. Choose ONE WORD ONLY from the passage.", "limit": "ONE WORD ONLY", "q": "<p class='qnote'>Appearance and behaviour</p><p><strong>2.</strong> probably depended mainly on ___ when hunting</p>", "a": ["scent"], "ok": "“thylacines were likely to have <b>relied more on scent</b> than any other sense” (paragraph 2).", "no": "The answer is <b>scent</b>. “thylacines were likely to have <b>relied more on scent</b> than any other sense” (paragraph 2)."}, {"t": "fitb", "num": "3", "sec": "Questions 1–5 · Complete the notes. Choose ONE WORD ONLY from the passage.", "limit": "ONE WORD ONLY", "q": "<p class='qnote'>Appearance and behaviour</p><p><strong>3.</strong> young spent first months of life inside its mother’s ___</p>", "a": ["pouch"], "ok": "“Newborns crawled into the <b>pouch</b> on the belly of their mother … remaining there for up to three months” (paragraph 3).", "no": "The answer is <b>pouch</b>. “Newborns crawled into the <b>pouch</b> on the belly of their mother … remaining there for up to three months” (paragraph 3)."}, {"t": "fitb", "num": "4", "sec": "Questions 1–5 · Complete the notes. Choose ONE WORD ONLY from the passage.", "limit": "ONE WORD ONLY", "q": "<p class='qnote'>Decline and extinction</p><p><strong>4.</strong> last evidence in mainland Australia is a 3,100-year-old ___</p>", "a": ["fossil"], "ok": "“a carbon-dated <b>fossil</b> from Murray Cave in Western Australia, which is around 3,100 years old” (paragraph 4).", "no": "The answer is <b>fossil</b>. “a carbon-dated <b>fossil</b> from Murray Cave in Western Australia, which is around 3,100 years old” (paragraph 4)."}, {"t": "fitb", "num": "5", "sec": "Questions 1–5 · Complete the notes. Choose ONE WORD ONLY from the passage.", "limit": "ONE WORD ONLY", "q": "<p class='qnote'>Decline and extinction</p><p><strong>5.</strong> reduction in ___ and available sources of food were partly responsible for decline in Tasmania</p>", "a": ["habitat"], "ok": "“loss of <b>habitat</b> along with the disappearance of prey species” (paragraph 5). <i>Prey species</i> = <i>sources of food</i>.", "no": "The answer is <b>habitat</b>. “loss of <b>habitat</b> along with the disappearance of prey species” (paragraph 5). <i>Prey species</i> = <i>sources of food</i>."}, {"t": "mc", "num": "6", "sec": "Questions 6–13 · TRUE, FALSE or NOT GIVEN?", "q": "<p><strong>6.</strong> Significant numbers of thylacines were killed by humans from the 1830s onwards.</p>", "multi": false, "fb": "The decline “began in the 1830s” and is “attributed to the relentless efforts of sheep farmers and bounty hunters with shotguns” (paragraph 5).", "answers": [{"h": "TRUE", "c": true, "f": ""}, {"h": "FALSE", "c": false, "f": ""}, {"h": "NOT GIVEN", "c": false, "f": ""}]}, {"t": "mc", "num": "7", "sec": "Questions 6–13 · TRUE, FALSE or NOT GIVEN?", "q": "<p><strong>7.</strong> Several thylacines were born in zoos during the late 1800s.</p>", "multi": false, "fb": "“There was <b>only one</b> successful attempt to breed a thylacine in captivity, at Melbourne Zoo in 1899” (paragraph 6).", "answers": [{"h": "TRUE", "c": false, "f": ""}, {"h": "FALSE", "c": true, "f": ""}, {"h": "NOT GIVEN", "c": false, "f": ""}]}, {"t": "mc", "num": "8", "sec": "Questions 6–13 · TRUE, FALSE or NOT GIVEN?", "q": "<p><strong>8.</strong> John Gould’s prediction about the thylacine surprised some biologists.</p>", "multi": false, "fb": "The passage quotes Gould’s prediction, but says nothing about how other biologists reacted to it.", "answers": [{"h": "TRUE", "c": false, "f": ""}, {"h": "FALSE", "c": false, "f": ""}, {"h": "NOT GIVEN", "c": true, "f": ""}]}, {"t": "mc", "num": "9", "sec": "Questions 6–13 · TRUE, FALSE or NOT GIVEN?", "q": "<p><strong>9.</strong> In the early 1900s, many scientists became worried about the possible extinction of the thylacine.</p>", "multi": false, "fb": "“nor was <b>much concern</b> expressed by scientists … A notable exception was T.T. Flynn” (paragraph 7). Only one scientist is mentioned as worried.", "answers": [{"h": "TRUE", "c": false, "f": ""}, {"h": "FALSE", "c": true, "f": ""}, {"h": "NOT GIVEN", "c": false, "f": ""}]}, {"t": "mc", "num": "10", "sec": "Questions 6–13 · TRUE, FALSE or NOT GIVEN?", "q": "<p><strong>10.</strong> T.T. Flynn’s proposal to rehome captive thylacines on an island proved to be impractical.</p>", "multi": false, "fb": "Flynn suggested that some thylacines “should be captured and placed on a small island”, but we are not told whether the idea was tried or whether it was practical.", "answers": [{"h": "TRUE", "c": false, "f": ""}, {"h": "FALSE", "c": false, "f": ""}, {"h": "NOT GIVEN", "c": true, "f": ""}]}, {"t": "mc", "num": "11", "sec": "Questions 6–13 · TRUE, FALSE or NOT GIVEN?", "q": "<p><strong>11.</strong> There were still reasonable numbers of thylacines in existence when a piece of legislation protecting the species during their breeding season was passed.</p>", "multi": false, "fb": "The 1929 motion was passed “with the species <b>on the very edge of extinction</b>” (paragraph 7).", "answers": [{"h": "TRUE", "c": false, "f": ""}, {"h": "FALSE", "c": true, "f": ""}, {"h": "NOT GIVEN", "c": false, "f": ""}]}, {"t": "mc", "num": "12", "sec": "Questions 6–13 · TRUE, FALSE or NOT GIVEN?", "q": "<p><strong>12.</strong> From 1930 to 1936, the only known living thylacines were all in captivity.</p>", "multi": false, "fb": "The last wild thylacine was shot in 1930, “<b>leaving just captive specimens</b>”. The last one died in Hobart Zoo in 1936 (paragraph 7).", "answers": [{"h": "TRUE", "c": true, "f": ""}, {"h": "FALSE", "c": false, "f": ""}, {"h": "NOT GIVEN", "c": false, "f": ""}]}, {"t": "mc", "num": "13", "sec": "Questions 6–13 · TRUE, FALSE or NOT GIVEN?", "q": "<p><strong>13.</strong> Attempts to find living thylacines are now rarely made.</p>", "multi": false, "fb": "“There have been numerous expeditions and searches for the thylacine over the years”, but the passage does not say how often people search for them now.", "answers": [{"h": "TRUE", "c": false, "f": ""}, {"h": "FALSE", "c": false, "f": ""}, {"h": "NOT GIVEN", "c": true, "f": ""}]}]}, {"id": "passage-2", "kind": "Passage 2", "title": "Palm oil", "rng": "14–26", "intro": "<div class=\"readtask\"><b>Reading Passage 2</b><p>You should spend about 20 minutes on Questions 14–26. The passage stays on screen while you answer: scroll it to find the information you need.</p></div>", "reading": "<article class=\"reading passage\"><h2>Palm oil</h2><div class=\"para\"><span class=\"plet\">A</span><div><p>Palm oil is an edible oil derived from the fruit of the African oil palm tree, and is currently the most consumed vegetable oil in the world. It’s almost certainly in the soap we wash with in the morning, the sandwich we have for lunch, and the biscuits we snack on during the day. Why is palm oil so attractive for manufacturers? Primarily because its unique properties – such as remaining solid at room temperature – make it an ideal ingredient for long-term preservation, allowing many packaged foods on supermarket shelves to have 'best before' dates of months, even years, into the future.</p></div></div><div class=\"para\"><span class=\"plet\">B</span><div><p>Many farmers have seized the opportunity to maximise the planting of oil palm trees. Between 1990 and 2012, the global land area devoted to growing oil palm trees grew from 6 to 17 million hectares, now accounting for around ten percent of total cropland in the entire world. From a mere two million tonnes of palm oil being produced annually globally 50 years ago, there are now around 60 million tonnes produced every single year, a figure looking likely to double or even triple by the middle of the century.</p></div></div><div class=\"para\"><span class=\"plet\">C</span><div><p>However, there are multiple reasons why conservationists cite the rapid spread of oil palm plantations as a major concern. There are countless news stories of deforestation, habitat destruction and dwindling species populations, all as a direct result of land clearing to establish oil palm tree monoculture on an industrial scale, particularly in Malaysia and Indonesia. Endangered species – most famously the Sumatran orangutan, but also rhinos, elephants, tigers, and numerous other fauna – have suffered from the unstoppable spread of oil palm plantations.</p></div></div><div class=\"para\"><span class=\"plet\">D</span><div><p>'Palm oil is surely one of the greatest threats to global biodiversity,' declares Dr Farnon Ellwood of the University of the West of England, Bristol. 'Palm oil is replacing rainforest, and rainforest is where all the species are. That’s a problem.' This has led to some radical questions among environmentalists, such as whether consumers should try to boycott palm oil entirely.</p><p>Meanwhile Bhavani Shankar, Professor at London’s School of Oriental and African Studies, argues, 'It’s easy to say that palm oil is the enemy and we should be against it. It makes for a more dramatic story, and it’s very intuitive. But given the complexity of the argument, I think a much more nuanced story is closer to the truth.'</p></div></div><div class=\"para\"><span class=\"plet\">E</span><div><p>One response to the boycott movement has been the argument for the vital role palm oil plays in lifting many millions of people in the developing world out of poverty. Is it desirable to have palm oil boycotted, replaced, eliminated from the global supply chain, given how many low-income people in developing countries depend on it for their livelihoods? How best to strike a utilitarian balance between these competing factors has become a serious bone of contention.</p></div></div><div class=\"para\"><span class=\"plet\">F</span><div><p>Even the deforestation argument isn’t as straightforward as it seems. Oil palm plantations produce at least four and potentially up to ten times more oil per hectare than soybean, rapeseed, sunflower or other competing oils. That immensely high yield – which is predominantly what makes it so profitable – is potentially also an ecological benefit. If ten times more palm oil can be produced from a patch of land than any competing oil, then ten times more land would need to be cleared in order to produce the same volume of oil from that competitor.</p><p>As for the question of carbon emissions, the issue really depends on what oil palm trees are replacing. Crops vary in the degree to which they sequester carbon – in other words, the amount of carbon they capture from the atmosphere and store within the plant. The more carbon a plant sequesters, the more it reduces the effect of climate change. As Shankar explains: '[Palm oil production] actually sequesters more carbon in some ways than other alternatives. [...] Of course, if you’re cutting down virgin forest it’s terrible – that’s what’s happening in Indonesia and Malaysia, it’s been allowed to get out of hand. But if it’s replacing rice, for example, it might actually sequester more carbon.'</p></div></div><div class=\"para\"><span class=\"plet\">G</span><div><p>The industry is now regulated by a group called the Roundtable on Sustainable Palm Oil (RSPO), consisting of palm growers, retailers, product manufacturers, and other interested parties. Over the past decade or so, an agreement has gradually been reached regarding standards that producers of palm oil have to meet in order for their product to be regarded as officially 'sustainable'. The RSPO insists upon no virgin forest clearing, transparency and regular assessment of carbon stocks, among other criteria. Only once these requirements are fully satisfied is the oil allowed to be sold as certified sustainable palm oil (CSPO). Recent figures show that the RSPO now certifies around 12 million tonnes of palm oil annually, equivalent to roughly 21 percent of the world’s total palm oil production.</p></div></div><div class=\"para\"><span class=\"plet\">H</span><div><p>There is even hope that oil palm plantations might not need to be such sterile monocultures, or 'green deserts', as Ellwood describes them. New research at Ellwood’s lab hint at one plant which might make all the difference. The bird’s nest fern (<em>Asplenium nidus</em>) grows on trees in an epiphytic fashion (meaning it’s dependent on the tree only for support, not for nutrients), and is native to many tropical regions, where as a keystone species it performs a vital ecological role. Ellwood believes that reintroducing the bird’s nest fern into oil palm plantations could potentially allow these areas to recover their biodiversity, providing a home for all manner of species, from fungi and bacteria, to invertebrates such as insects, amphibians, reptiles and even mammals.</p></div></div><div class=\"foot\"></div></article>", "blurb": "Questions 14–26 · matching information; choose two; sentence completion", "questions": [{"t": "mc", "num": "14", "sec": "Questions 14–20 · Which paragraph, A–H, contains the following information?", "grid": true, "q": "<p><strong>14.</strong> examples of a range of potential environmental advantages of oil palm tree cultivation</p>", "multi": false, "fb": "Paragraph F: the high yield means less land has to be cleared, and oil palms may sequester more carbon than crops such as rice.", "answers": [{"h": "A", "c": false, "f": ""}, {"h": "B", "c": false, "f": ""}, {"h": "C", "c": false, "f": ""}, {"h": "D", "c": false, "f": ""}, {"h": "E", "c": false, "f": ""}, {"h": "F", "c": true, "f": ""}, {"h": "G", "c": false, "f": ""}, {"h": "H", "c": false, "f": ""}]}, {"t": "mc", "num": "15", "sec": "Questions 14–20 · Which paragraph, A–H, contains the following information?", "grid": true, "q": "<p><strong>15.</strong> description of an organisation which controls the environmental impact of palm oil production</p>", "multi": false, "fb": "Paragraph G: “The industry is now regulated by … the Roundtable on Sustainable Palm Oil (RSPO)”.", "answers": [{"h": "A", "c": false, "f": ""}, {"h": "B", "c": false, "f": ""}, {"h": "C", "c": false, "f": ""}, {"h": "D", "c": false, "f": ""}, {"h": "E", "c": false, "f": ""}, {"h": "F", "c": false, "f": ""}, {"h": "G", "c": true, "f": ""}, {"h": "H", "c": false, "f": ""}]}, {"t": "mc", "num": "16", "sec": "Questions 14–20 · Which paragraph, A–H, contains the following information?", "grid": true, "q": "<p><strong>16.</strong> examples of the widespread global use of palm oil</p>", "multi": false, "fb": "Paragraph A: palm oil is in “the soap we wash with … the sandwich we have for lunch, and the biscuits we snack on”.", "answers": [{"h": "A", "c": true, "f": ""}, {"h": "B", "c": false, "f": ""}, {"h": "C", "c": false, "f": ""}, {"h": "D", "c": false, "f": ""}, {"h": "E", "c": false, "f": ""}, {"h": "F", "c": false, "f": ""}, {"h": "G", "c": false, "f": ""}, {"h": "H", "c": false, "f": ""}]}, {"t": "mc", "num": "17", "sec": "Questions 14–20 · Which paragraph, A–H, contains the following information?", "grid": true, "q": "<p><strong>17.</strong> reference to a particular species which could benefit the ecosystem of oil palm plantations</p>", "multi": false, "fb": "Paragraph H: the bird’s nest fern could help plantations “recover their biodiversity”.", "answers": [{"h": "A", "c": false, "f": ""}, {"h": "B", "c": false, "f": ""}, {"h": "C", "c": false, "f": ""}, {"h": "D", "c": false, "f": ""}, {"h": "E", "c": false, "f": ""}, {"h": "F", "c": false, "f": ""}, {"h": "G", "c": false, "f": ""}, {"h": "H", "c": true, "f": ""}]}, {"t": "mc", "num": "18", "sec": "Questions 14–20 · Which paragraph, A–H, contains the following information?", "grid": true, "q": "<p><strong>18.</strong> figures illustrating the rapid expansion of the palm oil industry</p>", "multi": false, "fb": "Paragraph B: land area grew “from 6 to 17 million hectares”, and production from two million to 60 million tonnes a year.", "answers": [{"h": "A", "c": false, "f": ""}, {"h": "B", "c": true, "f": ""}, {"h": "C", "c": false, "f": ""}, {"h": "D", "c": false, "f": ""}, {"h": "E", "c": false, "f": ""}, {"h": "F", "c": false, "f": ""}, {"h": "G", "c": false, "f": ""}, {"h": "H", "c": false, "f": ""}]}, {"t": "mc", "num": "19", "sec": "Questions 14–20 · Which paragraph, A–H, contains the following information?", "grid": true, "q": "<p><strong>19.</strong> an economic justification for not opposing the palm oil industry</p>", "multi": false, "fb": "Paragraph E: palm oil plays a vital role “in lifting many millions of people in the developing world out of poverty”.", "answers": [{"h": "A", "c": false, "f": ""}, {"h": "B", "c": false, "f": ""}, {"h": "C", "c": false, "f": ""}, {"h": "D", "c": false, "f": ""}, {"h": "E", "c": true, "f": ""}, {"h": "F", "c": false, "f": ""}, {"h": "G", "c": false, "f": ""}, {"h": "H", "c": false, "f": ""}]}, {"t": "mc", "num": "20", "sec": "Questions 14–20 · Which paragraph, A–H, contains the following information?", "grid": true, "q": "<p><strong>20.</strong> examples of creatures badly affected by the establishment of oil palm plantations</p>", "multi": false, "fb": "Paragraph C: “the Sumatran orangutan, but also rhinos, elephants, tigers”.", "answers": [{"h": "A", "c": false, "f": ""}, {"h": "B", "c": false, "f": ""}, {"h": "C", "c": true, "f": ""}, {"h": "D", "c": false, "f": ""}, {"h": "E", "c": false, "f": ""}, {"h": "F", "c": false, "f": ""}, {"h": "G", "c": false, "f": ""}, {"h": "H", "c": false, "f": ""}]}, {"t": "mc", "num": "21–22", "marks": 2, "pickN": 2, "sec": "Questions 21 and 22 · Choose TWO letters, A–E.", "q": "<p><strong>21–22.</strong> Which <strong>TWO</strong> statements are made about the Roundtable on Sustainable Palm Oil (RSPO)?</p>", "multi": true, "fb": "<b>B</b>: the RSPO insists on “transparency”. <b>C</b>: “Over the past decade or so, an agreement has <b>gradually</b> been reached regarding standards”. The passage does not mention membership growing (A), compare it with other industries (D) or say who asked for it to be formed (E). One mark for each correct letter.", "answers": [{"h": "<strong>A</strong> Its membership has grown steadily over the course of the last decade.", "c": false, "f": ""}, {"h": "<strong>B</strong> It demands that certified producers be open and honest about their practices.", "c": true, "f": ""}, {"h": "<strong>C</strong> It took several years to establish its set of criteria for sustainable palm oil certification.", "c": true, "f": ""}, {"h": "<strong>D</strong> Its regulations regarding sustainability are stricter than those governing other industries.", "c": false, "f": ""}, {"h": "<strong>E</strong> It was formed at the request of environmentalists concerned about the loss of virgin forests.", "c": false, "f": ""}]}, {"t": "fitb", "num": "23", "sec": "Questions 23–26 · Complete the sentences. Choose NO MORE THAN TWO WORDS from the passage.", "limit": "NO MORE THAN TWO WORDS", "q": "<p><strong>23.</strong> One advantage of palm oil for manufacturers is that it stays ___ even when not refrigerated.</p>", "a": ["solid"], "ok": "“remaining <b>solid</b> at room temperature” (paragraph A).", "no": "The answer is <b>solid</b>. “remaining <b>solid</b> at room temperature” (paragraph A)."}, {"t": "fitb", "num": "24", "sec": "Questions 23–26 · Complete the sentences. Choose NO MORE THAN TWO WORDS from the passage.", "limit": "NO MORE THAN TWO WORDS", "q": "<p><strong>24.</strong> The ___ is the best known of the animals suffering habitat loss as a result of the spread of oil palm plantations.</p>", "a": ["Sumatran orangutan", "orangutan", "orang-utan", "Sumatran orang-utan", "orangutans", "Sumatran orangutans"], "ok": "“most famously the <b>Sumatran orangutan</b>” (paragraph C). <i>Orangutan</i> on its own is also accepted.", "no": "The answer is <b>Sumatran orangutan</b>. “most famously the <b>Sumatran orangutan</b>” (paragraph C). <i>Orangutan</i> on its own is also accepted."}, {"t": "fitb", "num": "25", "sec": "Questions 23–26 · Complete the sentences. Choose NO MORE THAN TWO WORDS from the passage.", "limit": "NO MORE THAN TWO WORDS", "q": "<p><strong>25.</strong> As one of its criteria for the certification of sustainable palm oil, the RSPO insists that growers check ___ on a routine basis.</p>", "a": ["carbon stocks"], "ok": "“regular assessment of <b>carbon stocks</b>” (paragraph G). <i>Regular assessment</i> = <i>check on a routine basis</i>.", "no": "The answer is <b>carbon stocks</b>. “regular assessment of <b>carbon stocks</b>” (paragraph G). <i>Regular assessment</i> = <i>check on a routine basis</i>."}, {"t": "fitb", "num": "26", "sec": "Questions 23–26 · Complete the sentences. Choose NO MORE THAN TWO WORDS from the passage.", "limit": "NO MORE THAN TWO WORDS", "q": "<p><strong>26.</strong> Ellwood and his researchers are looking into whether the bird’s nest fern could restore ___ in areas where oil palm trees are grown.</p>", "a": ["biodiversity"], "ok": "“could potentially allow these areas to recover their <b>biodiversity</b>” (paragraph H).", "no": "The answer is <b>biodiversity</b>. “could potentially allow these areas to recover their <b>biodiversity</b>” (paragraph H)."}]}, {"id": "passage-3", "kind": "Passage 3", "title": "Building the Skyline", "rng": "27–40", "intro": "<div class=\"readtask\"><b>Reading Passage 3</b><p>You should spend about 20 minutes on Questions 27–40. The passage stays on screen while you answer: scroll it to find the information you need.</p></div>", "reading": "<article class=\"reading passage\"><h2>Building the Skyline: The Birth and Growth of Manhattan’s Skyscrapers</h2><p class=\"byline\">Katharine L. Shester reviews a book by Jason Barr about the development of New York City</p><p>In <em>Building the Skyline</em>, Jason Barr takes the reader through a detailed history of New York City. The book combines geology, history, economics, and a lot of data to explain why business clusters developed where they did and how the early decisions of workers and firms shaped the skyline we see today. <em>Building the Skyline</em> is organized into two distinct parts. The first is primarily historical and addresses New York’s settlement and growth from 1609 to 1900; the second deals primarily with the 20th century and is a compilation of chapters commenting on different aspects of New York’s urban development. The tone and organization of the book changes somewhat between the first and second parts, as the latter chapters incorporate aspects of Barr’s related research papers.</p><p>Barr begins chapter one by taking the reader on a 'helicopter time-machine' ride – giving a fascinating account of how the New York landscape in 1609 might have looked from the sky. He then moves on to a subterranean walking tour of the city, indicating the location of rock and water below the subsoil, before taking the reader back to the surface. His love of the city comes through as he describes various fun facts about the location of the New York residence of early 19th-century vice-president Aaron Burr as well as a number of legends about the city.</p><p>Chapters two and three take the reader up to the Civil War (1861-1865), with chapter two focusing on the early development of land and the implementation of a grid system in 1811. Chapter three focuses on land use before the Civil War. Both chapters are informative and well researched and set the stage for the economic analysis that comes later in the book. I would have liked Barr to expand upon his claim that existing tenements<em> prevented skyscrapers in certain neighborhoods because 'likely no skyscraper developer was interested in performing the necessary \"slum clearance\"'. Later in the book, Barr makes the claim that the depth of bedrock</em>* was not a limiting factor for developers, as foundation costs were a small fraction of the cost of development. At first glance, it is not obvious why slum clearance would be limiting, while more expensive foundations would not.</p><p>Chapter four focuses on immigration and the location of neighborhoods and tenements in the late 19th century. Barr identifies four primary immigrant enclaves and analyses their locations in terms of the amenities available in the area. Most of these enclaves were located on the least valuable land, between the industries located on the waterfront and the wealthy neighborhoods bordering Central Park.</p><p>Part two of the book begins with a discussion of the economics of skyscraper height. In chapter five, Barr distinguishes between engineering height, economic height, and developer height – where engineering height is the tallest building that can be safely made at a given time, economic height is the height that is most efficient from society’s point of view, and developer height is the actual height chosen by the developer, who is attempting to maximize return on investment.</p><p>Chapter five also has an interesting discussion of the technological advances that led to the construction of skyscrapers. For example, the introduction of iron and steel skeletal frames made thick, load-bearing walls unnecessary, expanding the usable square footage of buildings and increasing the use of windows and availability of natural light. Chapter six then presents data on building height throughout the 20th century and uses regression analysis to 'predict' building construction. While less technical than the research paper on which the chapter is based, it is probably more technical than would be preferred by a general audience.</p><p>Chapter seven tackles the 'bedrock myth', the assumption that the absence of bedrock close to the surface between Downtown and Midtown New York is the reason for skyscrapers not being built between the two urban centers. Rather, Barr argues that while deeper bedrock does increase foundation costs, these costs were neither prohibitively high nor were they large compared to the overall cost of building a skyscraper. What I enjoyed the most about this chapter was Barr’s discussion of how foundations are actually built. He describes the use of caissons, which enable workers to dig down for considerable distances, often below the water table, until they reach bedrock. Barr’s thorough technological history discusses not only how caissons work, but also the dangers involved. While this chapter references empirical research papers, it is a relatively easy read.</p><p>Chapters eight and nine focus on the birth of Midtown and the building boom of the 1920s. Chapter eight contains lengthy discussions of urban economic theory that may serve as a distraction to readers primarily interested in New York. However, they would be well-suited for undergraduates learning about the economics of cities. In the next chapter, Barr considers two of the primary explanations for the building boom of the 1920s – the first being exuberance, and the second being financing. He uses data to assess the viability of these two explanations and finds that supply and demand factors explain much of the development of the 1920s; though it enabled the boom, cheap credit was not, he argues, the primary cause.</p><p>In the final chapter (chapter 10), Barr discusses another of his empirical papers that estimates Manhattan land values from the mid-19th century to the present day. The data work that went into these estimations is particularly impressive. Toward the end of the chapter, Barr assesses 'whether skyscrapers are a cause or an effect of high land values'. He finds that changes in land values predict future building height, but the reverse is not true. The book ends with an epilogue, in which Barr discusses the impact of climate change on the city and makes policy suggestions for New York going forward.</p><div class=\"foot\"><p>* <b>a tenement:</b> a multi-occupancy building of any sort, but particularly a run-down apartment building or slum building</p><p>** <b>bedrock:</b> the solid, hard rock in the ground that lies under a loose layer of soil</p></div></article>", "blurb": "Questions 27–40 · multiple choice; Yes / No / Not Given; summary completion", "questions": [{"t": "mc", "num": "27", "sec": "Questions 27–31 · Choose the correct letter, A, B, C or D.", "q": "<p><strong>27.</strong> What point does Shester make about Barr’s book in the first paragraph?</p>", "multi": false, "fb": "“The book combines geology, history, economics, and a lot of data to explain why business clusters developed where they did.” B is wrong: his research papers appear only in the <i>latter</i> chapters.", "answers": [{"h": "<strong>A</strong> It gives a highly original explanation for urban development.", "c": false, "f": ""}, {"h": "<strong>B</strong> Elements of Barr’s research papers are incorporated throughout the book.", "c": false, "f": ""}, {"h": "<strong>C</strong> Other books that are available on the subject have taken a different approach.", "c": false, "f": ""}, {"h": "<strong>D</strong> It covers a range of factors that affected the development of New York.", "c": true, "f": ""}]}, {"t": "mc", "num": "28", "sec": "Questions 27–31 · Choose the correct letter, A, B, C or D.", "q": "<p><strong>28.</strong> How does Shester respond to the information in the book about tenements?</p>", "multi": false, "fb": "“I would have liked Barr to expand upon his claim … it is not obvious why slum clearance would be limiting, while more expensive foundations would not.” She points out an inconsistency.", "answers": [{"h": "<strong>A</strong> She describes the reasons for Barr’s interest.", "c": false, "f": ""}, {"h": "<strong>B</strong> She indicates a potential problem with Barr’s analysis.", "c": true, "f": ""}, {"h": "<strong>C</strong> She compares Barr’s conclusion with that of other writers.", "c": false, "f": ""}, {"h": "<strong>D</strong> She provides details about the sources Barr used for his research.", "c": false, "f": ""}]}, {"t": "mc", "num": "29", "sec": "Questions 27–31 · Choose the correct letter, A, B, C or D.", "q": "<p><strong>29.</strong> What does Shester say about chapter six of the book?</p>", "multi": false, "fb": "“it is probably <b>more technical than would be preferred by a general audience</b>.”", "answers": [{"h": "<strong>A</strong> It contains conflicting data.", "c": false, "f": ""}, {"h": "<strong>B</strong> It focuses too much on possible trends.", "c": false, "f": ""}, {"h": "<strong>C</strong> It is too specialised for most readers.", "c": true, "f": ""}, {"h": "<strong>D</strong> It draws on research that is out of date.", "c": false, "f": ""}]}, {"t": "mc", "num": "30", "sec": "Questions 27–31 · Choose the correct letter, A, B, C or D.", "q": "<p><strong>30.</strong> What does Shester suggest about the chapters focusing on the 1920s building boom?</p>", "multi": false, "fb": "Chapter eight’s discussions of urban economic theory “may serve as a distraction to readers primarily interested in New York”.", "answers": [{"h": "<strong>A</strong> The information should have been organised differently.", "c": false, "f": ""}, {"h": "<strong>B</strong> More facts are needed about the way construction was financed.", "c": false, "f": ""}, {"h": "<strong>C</strong> The explanation that is given for the building boom is unlikely.", "c": false, "f": ""}, {"h": "<strong>D</strong> Some parts will have limited appeal to certain people.", "c": true, "f": ""}]}, {"t": "mc", "num": "31", "sec": "Questions 27–31 · Choose the correct letter, A, B, C or D.", "q": "<p><strong>31.</strong> What impresses Shester the most about the chapter on land values?</p>", "multi": false, "fb": "“The data work that went into these estimations is <b>particularly impressive</b>.”", "answers": [{"h": "<strong>A</strong> the broad time period that is covered", "c": false, "f": ""}, {"h": "<strong>B</strong> the interesting questions that Barr asks", "c": false, "f": ""}, {"h": "<strong>C</strong> the nature of the research into the topic", "c": true, "f": ""}, {"h": "<strong>D</strong> the recommendations Barr makes for the future", "c": false, "f": ""}]}, {"t": "mc", "num": "32", "sec": "Questions 32–35 · YES, NO or NOT GIVEN? (the claims of the writer)", "q": "<p><strong>32.</strong> The description in the first chapter of how New York probably looked from the air in the early 1600s lacks interest.</p>", "multi": false, "fb": "Shester calls it “a <b>fascinating</b> account of how the New York landscape in 1609 might have looked from the sky”.", "answers": [{"h": "YES", "c": false, "f": ""}, {"h": "NO", "c": true, "f": ""}, {"h": "NOT GIVEN", "c": false, "f": ""}]}, {"t": "mc", "num": "33", "sec": "Questions 32–35 · YES, NO or NOT GIVEN? (the claims of the writer)", "q": "<p><strong>33.</strong> Chapters two and three prepare the reader well for material yet to come.</p>", "multi": false, "fb": "Both chapters “<b>set the stage</b> for the economic analysis that comes later in the book”.", "answers": [{"h": "YES", "c": true, "f": ""}, {"h": "NO", "c": false, "f": ""}, {"h": "NOT GIVEN", "c": false, "f": ""}]}, {"t": "mc", "num": "34", "sec": "Questions 32–35 · YES, NO or NOT GIVEN? (the claims of the writer)", "q": "<p><strong>34.</strong> The biggest problem for many nineteenth-century New York immigrant neighbourhoods was a lack of amenities.</p>", "multi": false, "fb": "Barr analyses the enclaves’ locations “in terms of the amenities available”, but the writer does not say what their biggest problem was.", "answers": [{"h": "YES", "c": false, "f": ""}, {"h": "NO", "c": false, "f": ""}, {"h": "NOT GIVEN", "c": true, "f": ""}]}, {"t": "mc", "num": "35", "sec": "Questions 32–35 · YES, NO or NOT GIVEN? (the claims of the writer)", "q": "<p><strong>35.</strong> In the nineteenth century, New York’s immigrant neighbourhoods tended to concentrate around the harbour.</p>", "multi": false, "fb": "Most enclaves were located “<b>between</b> the industries located on the waterfront and the wealthy neighborhoods bordering Central Park”, not around the harbour.", "answers": [{"h": "YES", "c": false, "f": ""}, {"h": "NO", "c": true, "f": ""}, {"h": "NOT GIVEN", "c": false, "f": ""}]}, {"t": "mc", "num": "36", "sec": "Questions 36–40 · Complete the summary using the list of phrases, A–J.", "q": "<p class='qnote'>The bedrock myth</p><p>In chapter seven, Barr indicates how the lack of bedrock close to the surface does not explain why skyscrapers are absent from <strong>(36)</strong> <span class=\"blank\" aria-label=\"gap\"></span> .</p>", "multi": false, "fb": "<b>H</b> specific areas: “the absence of bedrock … <b>between Downtown and Midtown</b> New York is the reason for skyscrapers not being built”: particular parts of the city.", "answers": [{"h": "<strong>A</strong> development plans", "c": false, "f": ""}, {"h": "<strong>B</strong> deep excavations", "c": false, "f": ""}, {"h": "<strong>C</strong> great distance", "c": false, "f": ""}, {"h": "<strong>D</strong> excessive expense", "c": false, "f": ""}, {"h": "<strong>E</strong> impossible tasks", "c": false, "f": ""}, {"h": "<strong>F</strong> associated risks", "c": false, "f": ""}, {"h": "<strong>G</strong> water level", "c": false, "f": ""}, {"h": "<strong>H</strong> specific areas", "c": true, "f": ""}, {"h": "<strong>I</strong> total expenditure", "c": false, "f": ""}, {"h": "<strong>J</strong> construction guidelines", "c": false, "f": ""}]}, {"t": "mc", "num": "37", "sec": "Questions 36–40 · Complete the summary using the list of phrases, A–J.", "q": "<p class='qnote'>The bedrock myth</p><p>He points out that although the cost of foundations increases when bedrock is deep below the surface, this cannot be regarded as <strong>(37)</strong> <span class=\"blank\" aria-label=\"gap\"></span> , especially when compared to (38).</p>", "multi": false, "fb": "<b>D</b> excessive expense: the costs “were <b>neither prohibitively high</b>”.", "answers": [{"h": "<strong>A</strong> development plans", "c": false, "f": ""}, {"h": "<strong>B</strong> deep excavations", "c": false, "f": ""}, {"h": "<strong>C</strong> great distance", "c": false, "f": ""}, {"h": "<strong>D</strong> excessive expense", "c": true, "f": ""}, {"h": "<strong>E</strong> impossible tasks", "c": false, "f": ""}, {"h": "<strong>F</strong> associated risks", "c": false, "f": ""}, {"h": "<strong>G</strong> water level", "c": false, "f": ""}, {"h": "<strong>H</strong> specific areas", "c": false, "f": ""}, {"h": "<strong>I</strong> total expenditure", "c": false, "f": ""}, {"h": "<strong>J</strong> construction guidelines", "c": false, "f": ""}]}, {"t": "mc", "num": "38", "sec": "Questions 36–40 · Complete the summary using the list of phrases, A–J.", "q": "<p class='qnote'>The bedrock myth</p><p>… this cannot be regarded as (37), especially when compared to <strong>(38)</strong> <span class=\"blank\" aria-label=\"gap\"></span> .</p>", "multi": false, "fb": "<b>I</b> total expenditure: nor were they large “compared to <b>the overall cost of building a skyscraper</b>”.", "answers": [{"h": "<strong>A</strong> development plans", "c": false, "f": ""}, {"h": "<strong>B</strong> deep excavations", "c": false, "f": ""}, {"h": "<strong>C</strong> great distance", "c": false, "f": ""}, {"h": "<strong>D</strong> excessive expense", "c": false, "f": ""}, {"h": "<strong>E</strong> impossible tasks", "c": false, "f": ""}, {"h": "<strong>F</strong> associated risks", "c": false, "f": ""}, {"h": "<strong>G</strong> water level", "c": false, "f": ""}, {"h": "<strong>H</strong> specific areas", "c": false, "f": ""}, {"h": "<strong>I</strong> total expenditure", "c": true, "f": ""}, {"h": "<strong>J</strong> construction guidelines", "c": false, "f": ""}]}, {"t": "mc", "num": "39", "sec": "Questions 36–40 · Complete the summary using the list of phrases, A–J.", "q": "<p class='qnote'>The bedrock myth</p><p>He describes not only how <strong>(39)</strong> <span class=\"blank\" aria-label=\"gap\"></span> are made possible by the use of caissons, but he also discusses their (40).</p>", "multi": false, "fb": "<b>B</b> deep excavations: caissons “enable workers to <b>dig down for considerable distances</b>”.", "answers": [{"h": "<strong>A</strong> development plans", "c": false, "f": ""}, {"h": "<strong>B</strong> deep excavations", "c": true, "f": ""}, {"h": "<strong>C</strong> great distance", "c": false, "f": ""}, {"h": "<strong>D</strong> excessive expense", "c": false, "f": ""}, {"h": "<strong>E</strong> impossible tasks", "c": false, "f": ""}, {"h": "<strong>F</strong> associated risks", "c": false, "f": ""}, {"h": "<strong>G</strong> water level", "c": false, "f": ""}, {"h": "<strong>H</strong> specific areas", "c": false, "f": ""}, {"h": "<strong>I</strong> total expenditure", "c": false, "f": ""}, {"h": "<strong>J</strong> construction guidelines", "c": false, "f": ""}]}, {"t": "mc", "num": "40", "sec": "Questions 36–40 · Complete the summary using the list of phrases, A–J.", "q": "<p class='qnote'>The bedrock myth</p><p>He describes not only how (39) are made possible by the use of caissons, but he also discusses their <strong>(40)</strong> <span class=\"blank\" aria-label=\"gap\"></span> .</p>", "multi": false, "fb": "<b>F</b> associated risks: Barr discusses “not only how caissons work, but also <b>the dangers involved</b>”.", "answers": [{"h": "<strong>A</strong> development plans", "c": false, "f": ""}, {"h": "<strong>B</strong> deep excavations", "c": false, "f": ""}, {"h": "<strong>C</strong> great distance", "c": false, "f": ""}, {"h": "<strong>D</strong> excessive expense", "c": false, "f": ""}, {"h": "<strong>E</strong> impossible tasks", "c": false, "f": ""}, {"h": "<strong>F</strong> associated risks", "c": true, "f": ""}, {"h": "<strong>G</strong> water level", "c": false, "f": ""}, {"h": "<strong>H</strong> specific areas", "c": false, "f": ""}, {"h": "<strong>I</strong> total expenditure", "c": false, "f": ""}, {"h": "<strong>J</strong> construction guidelines", "c": false, "f": ""}]}]}]};
-const CFG = {"short": "Final Reading Test", "key": "lm-ielts-final-reading-v1", "series": "IELTS Academic Reading · Practice test", "links": [["./", "IELTS reading practice tests"], ["listening1", "IELTS listening test"]]};
-const KEY = CFG.key;
+(async function(){
+const LIMIT = 60 * 60; // seconds
+const PARTS = [{"p": 1, "title": "The thylacine", "range": "1–13"}, {"p": 2, "title": "Palm oil", "range": "14–26"}, {"p": 3, "title": "Building the Skyline", "range": "27–40"}];
+const HEADINGS = [["A", "development plans"], ["B", "deep excavations"], ["C", "great distance"], ["D", "excessive expense"], ["E", "impossible tasks"], ["F", "associated risks"], ["G", "water level"], ["H", "specific areas"], ["I", "total expenditure"], ["J", "construction guidelines"]];
+const G = {"n1": {"title": "Questions 1–5", "text": "Complete the notes. Choose <b>ONE WORD ONLY</b> from the passage for each answer.", "notes": "The thylacine"}, "tf1": {"title": "Questions 6–13", "text": "Do the following statements agree with the information given in Reading Passage 1? Choose <b>TRUE</b> if the statement agrees with the information, <b>FALSE</b> if the statement contradicts the information, or <b>NOT GIVEN</b> if there is no information on this."}, "mi": {"title": "Questions 14–20", "text": "Reading Passage 2 has eight paragraphs, <b>A–H</b>. Which paragraph contains the following information?"}, "two": {"title": "Questions 21 and 22", "text": "Choose <b>TWO</b> letters, <b>A–E</b>."}, "sc": {"title": "Questions 23–26", "text": "Complete the sentences. Choose <b>NO MORE THAN TWO WORDS</b> from the passage for each answer.", "notes": ""}, "mc3": {"title": "Questions 27–31", "text": "Choose the correct letter, <b>A, B, C or D</b>."}, "yn": {"title": "Questions 32–35", "text": "Do the following statements agree with the claims of the writer in Reading Passage 3? Choose <b>YES</b> if the statement agrees with the claims of the writer, <b>NO</b> if the statement contradicts the claims of the writer, or <b>NOT GIVEN</b> if it is impossible to say what the writer thinks about this."}, "sum": {"title": "Questions 36–40", "text": "Complete the summary using the list of phrases, <b>A–J</b>. Choose the correct letter for each gap. You will not need all the phrases.", "notes": "The bedrock myth"}};
+const Q = [{"id": "1", "p": 1, "g": "n1", "t": "gap", "sub": "Appearance and behaviour", "pre": "– ate an entirely", "post": "diet", "a": ["carnivorous"], "lim": 1, "ev": "Passage 1", "why": "‘In terms of feeding, it was exclusively carnivorous’ (paragraph 2). Exclusively = entirely."}, {"id": "2", "p": 1, "g": "n1", "t": "gap", "sub": "Appearance and behaviour", "pre": "– probably depended mainly on", "post": "when hunting", "a": ["scent"], "lim": 1, "ev": "Passage 1", "why": "‘thylacines were likely to have relied more on scent than any other sense’ (paragraph 2)."}, {"id": "3", "p": 1, "g": "n1", "t": "gap", "sub": "Appearance and behaviour", "pre": "– young spent first months of life inside its mother’s", "post": "", "a": ["pouch"], "lim": 1, "ev": "Passage 1", "why": "‘Newborns crawled into the pouch on the belly of their mother … remaining there for up to three months’ (paragraph 3)."}, {"id": "4", "p": 1, "g": "n1", "t": "gap", "sub": "Decline and extinction", "pre": "– last evidence in mainland Australia is a 3,100-year-old", "post": "", "a": ["fossil"], "lim": 1, "ev": "Passage 1", "why": "‘a carbon-dated fossil from Murray Cave in Western Australia, which is around 3,100 years old’ (paragraph 4)."}, {"id": "5", "p": 1, "g": "n1", "t": "gap", "sub": "Decline and extinction", "pre": "– reduction in", "post": "and available sources of food were partly responsible for decline in Tasmania", "a": ["habitat"], "lim": 1, "ev": "Passage 1", "why": "‘loss of habitat along with the disappearance of prey species’ (paragraph 5). Prey species = sources of food."}, {"id": "6", "p": 1, "g": "tf1", "t": "tf", "text": "Significant numbers of thylacines were killed by humans from the 1830s onwards.", "a": "TRUE", "ev": "Passage 1", "why": "The decline ‘began in the 1830s’ and is ‘attributed to the relentless efforts of sheep farmers and bounty hunters with shotguns’ (paragraph 5)."}, {"id": "7", "p": 1, "g": "tf1", "t": "tf", "text": "Several thylacines were born in zoos during the late 1800s.", "a": "FALSE", "ev": "Passage 1", "why": "‘There was only one successful attempt to breed a thylacine in captivity, at Melbourne Zoo in 1899’ (paragraph 6)."}, {"id": "8", "p": 1, "g": "tf1", "t": "tf", "text": "John Gould’s prediction about the thylacine surprised some biologists.", "a": "NOT GIVEN", "ev": "Passage 1", "why": "The passage quotes Gould’s prediction, but says nothing about how other biologists reacted to it."}, {"id": "9", "p": 1, "g": "tf1", "t": "tf", "text": "In the early 1900s, many scientists became worried about the possible extinction of the thylacine.", "a": "FALSE", "ev": "Passage 1", "why": "‘nor was much concern expressed by scientists … A notable exception was T.T. Flynn’ (paragraph 7). Only one scientist is mentioned as worried."}, {"id": "10", "p": 1, "g": "tf1", "t": "tf", "text": "T.T. Flynn’s proposal to rehome captive thylacines on an island proved to be impractical.", "a": "NOT GIVEN", "ev": "Passage 1", "why": "Flynn suggested that some thylacines ‘should be captured and placed on a small island’, but we are not told whether the idea was tried or whether it was practical."}, {"id": "11", "p": 1, "g": "tf1", "t": "tf", "text": "There were still reasonable numbers of thylacines in existence when a piece of legislation protecting the species during their breeding season was passed.", "a": "FALSE", "ev": "Passage 1", "why": "The 1929 motion was passed ‘with the species on the very edge of extinction’ (paragraph 7)."}, {"id": "12", "p": 1, "g": "tf1", "t": "tf", "text": "From 1930 to 1936, the only known living thylacines were all in captivity.", "a": "TRUE", "ev": "Passage 1", "why": "The last wild thylacine was shot in 1930, ‘leaving just captive specimens’. The last one died in Hobart Zoo in 1936 (paragraph 7)."}, {"id": "13", "p": 1, "g": "tf1", "t": "tf", "text": "Attempts to find living thylacines are now rarely made.", "a": "NOT GIVEN", "ev": "Passage 1", "why": "‘There have been numerous expeditions and searches for the thylacine over the years’, but the passage does not say how often people search for them now."}, {"id": "14", "p": 2, "g": "mi", "t": "mcq", "grid": true, "text": "examples of a range of potential environmental advantages of oil palm tree cultivation", "opts": [["A", ""], ["B", ""], ["C", ""], ["D", ""], ["E", ""], ["F", ""], ["G", ""], ["H", ""]], "a": "F", "ev": "Passage 2", "why": "Paragraph F: the high yield means less land has to be cleared, and oil palms may sequester more carbon than crops such as rice."}, {"id": "15", "p": 2, "g": "mi", "t": "mcq", "grid": true, "text": "description of an organisation which controls the environmental impact of palm oil production", "opts": [["A", ""], ["B", ""], ["C", ""], ["D", ""], ["E", ""], ["F", ""], ["G", ""], ["H", ""]], "a": "G", "ev": "Passage 2", "why": "Paragraph G: ‘The industry is now regulated by … the Roundtable on Sustainable Palm Oil (RSPO)’."}, {"id": "16", "p": 2, "g": "mi", "t": "mcq", "grid": true, "text": "examples of the widespread global use of palm oil", "opts": [["A", ""], ["B", ""], ["C", ""], ["D", ""], ["E", ""], ["F", ""], ["G", ""], ["H", ""]], "a": "A", "ev": "Passage 2", "why": "Paragraph A: palm oil is in ‘the soap we wash with … the sandwich we have for lunch, and the biscuits we snack on’."}, {"id": "17", "p": 2, "g": "mi", "t": "mcq", "grid": true, "text": "reference to a particular species which could benefit the ecosystem of oil palm plantations", "opts": [["A", ""], ["B", ""], ["C", ""], ["D", ""], ["E", ""], ["F", ""], ["G", ""], ["H", ""]], "a": "H", "ev": "Passage 2", "why": "Paragraph H: the bird’s nest fern could help plantations ‘recover their biodiversity’."}, {"id": "18", "p": 2, "g": "mi", "t": "mcq", "grid": true, "text": "figures illustrating the rapid expansion of the palm oil industry", "opts": [["A", ""], ["B", ""], ["C", ""], ["D", ""], ["E", ""], ["F", ""], ["G", ""], ["H", ""]], "a": "B", "ev": "Passage 2", "why": "Paragraph B: land area grew ‘from 6 to 17 million hectares’, and production from two million to 60 million tonnes a year."}, {"id": "19", "p": 2, "g": "mi", "t": "mcq", "grid": true, "text": "an economic justification for not opposing the palm oil industry", "opts": [["A", ""], ["B", ""], ["C", ""], ["D", ""], ["E", ""], ["F", ""], ["G", ""], ["H", ""]], "a": "E", "ev": "Passage 2", "why": "Paragraph E: palm oil plays a vital role ‘in lifting many millions of people in the developing world out of poverty’."}, {"id": "20", "p": 2, "g": "mi", "t": "mcq", "grid": true, "text": "examples of creatures badly affected by the establishment of oil palm plantations", "opts": [["A", ""], ["B", ""], ["C", ""], ["D", ""], ["E", ""], ["F", ""], ["G", ""], ["H", ""]], "a": "C", "ev": "Passage 2", "why": "Paragraph C: ‘the Sumatran orangutan, but also rhinos, elephants, tigers’."}, {"id": "21", "nums": [21, 22], "p": 2, "g": "two", "t": "multi", "text": "Which TWO statements are made about the Roundtable on Sustainable Palm Oil (RSPO)?", "opts": [["A", "Its membership has grown steadily over the course of the last decade."], ["B", "It demands that certified producers be open and honest about their practices."], ["C", "It took several years to establish its set of criteria for sustainable palm oil certification."], ["D", "Its regulations regarding sustainability are stricter than those governing other industries."], ["E", "It was formed at the request of environmentalists concerned about the loss of virgin forests."]], "a": ["B", "C"], "ev": "Passage 2, paragraph G", "why": "B: the RSPO insists on ‘transparency’. C: ‘Over the past decade or so, an agreement has gradually been reached regarding standards’. The passage does not mention membership growing (A), compare it with other industries (D) or say who asked for it to be formed (E). One mark for each correct letter."}, {"id": "23", "p": 2, "g": "sc", "t": "gap", "pre": "One advantage of palm oil for manufacturers is that it stays", "post": "even when not refrigerated.", "a": ["solid"], "lim": 2, "ev": "Passage 2", "why": "‘remaining solid at room temperature’ (paragraph A)."}, {"id": "24", "p": 2, "g": "sc", "t": "gap", "pre": "The", "post": "is the best known of the animals suffering habitat loss as a result of the spread of oil palm plantations.", "a": ["Sumatran orangutan", "orangutan", "orang-utan", "Sumatran orang-utan", "orangutans", "Sumatran orangutans"], "lim": 2, "ev": "Passage 2", "why": "‘most famously the Sumatran orangutan’ (paragraph C). Orangutan on its own is also accepted."}, {"id": "25", "p": 2, "g": "sc", "t": "gap", "pre": "As one of its criteria for the certification of sustainable palm oil, the RSPO insists that growers check", "post": "on a routine basis.", "a": ["carbon stocks"], "lim": 2, "ev": "Passage 2", "why": "‘regular assessment of carbon stocks’ (paragraph G). Regular assessment = check on a routine basis."}, {"id": "26", "p": 2, "g": "sc", "t": "gap", "pre": "Ellwood and his researchers are looking into whether the bird’s nest fern could restore", "post": "in areas where oil palm trees are grown.", "a": ["biodiversity"], "lim": 2, "ev": "Passage 2", "why": "‘could potentially allow these areas to recover their biodiversity’ (paragraph H)."}, {"id": "27", "p": 3, "g": "mc3", "t": "mcq", "text": "What point does Shester make about Barr’s book in the first paragraph?", "opts": [["A", "It gives a highly original explanation for urban development."], ["B", "Elements of Barr’s research papers are incorporated throughout the book."], ["C", "Other books that are available on the subject have taken a different approach."], ["D", "It covers a range of factors that affected the development of New York."]], "a": "D", "ev": "Passage 3", "why": "‘The book combines geology, history, economics, and a lot of data to explain why business clusters developed where they did.’ B is wrong: his research papers appear only in the latter chapters."}, {"id": "28", "p": 3, "g": "mc3", "t": "mcq", "text": "How does Shester respond to the information in the book about tenements?", "opts": [["A", "She describes the reasons for Barr’s interest."], ["B", "She indicates a potential problem with Barr’s analysis."], ["C", "She compares Barr’s conclusion with that of other writers."], ["D", "She provides details about the sources Barr used for his research."]], "a": "B", "ev": "Passage 3", "why": "‘I would have liked Barr to expand upon his claim … it is not obvious why slum clearance would be limiting, while more expensive foundations would not.’ She points out an inconsistency."}, {"id": "29", "p": 3, "g": "mc3", "t": "mcq", "text": "What does Shester say about chapter six of the book?", "opts": [["A", "It contains conflicting data."], ["B", "It focuses too much on possible trends."], ["C", "It is too specialised for most readers."], ["D", "It draws on research that is out of date."]], "a": "C", "ev": "Passage 3", "why": "‘it is probably more technical than would be preferred by a general audience.’"}, {"id": "30", "p": 3, "g": "mc3", "t": "mcq", "text": "What does Shester suggest about the chapters focusing on the 1920s building boom?", "opts": [["A", "The information should have been organised differently."], ["B", "More facts are needed about the way construction was financed."], ["C", "The explanation that is given for the building boom is unlikely."], ["D", "Some parts will have limited appeal to certain people."]], "a": "D", "ev": "Passage 3", "why": "Chapter eight’s discussions of urban economic theory ‘may serve as a distraction to readers primarily interested in New York’."}, {"id": "31", "p": 3, "g": "mc3", "t": "mcq", "text": "What impresses Shester the most about the chapter on land values?", "opts": [["A", "the broad time period that is covered"], ["B", "the interesting questions that Barr asks"], ["C", "the nature of the research into the topic"], ["D", "the recommendations Barr makes for the future"]], "a": "C", "ev": "Passage 3", "why": "‘The data work that went into these estimations is particularly impressive.’"}, {"id": "32", "p": 3, "g": "yn", "t": "tf", "labels": ["YES", "NO", "NOT GIVEN"], "text": "The description in the first chapter of how New York probably looked from the air in the early 1600s lacks interest.", "a": "NO", "ev": "Passage 3", "why": "Shester calls it ‘a fascinating account of how the New York landscape in 1609 might have looked from the sky’."}, {"id": "33", "p": 3, "g": "yn", "t": "tf", "labels": ["YES", "NO", "NOT GIVEN"], "text": "Chapters two and three prepare the reader well for material yet to come.", "a": "YES", "ev": "Passage 3", "why": "Both chapters ‘set the stage for the economic analysis that comes later in the book’."}, {"id": "34", "p": 3, "g": "yn", "t": "tf", "labels": ["YES", "NO", "NOT GIVEN"], "text": "The biggest problem for many nineteenth-century New York immigrant neighbourhoods was a lack of amenities.", "a": "NOT GIVEN", "ev": "Passage 3", "why": "Barr analyses the enclaves’ locations ‘in terms of the amenities available’, but the writer does not say what their biggest problem was."}, {"id": "35", "p": 3, "g": "yn", "t": "tf", "labels": ["YES", "NO", "NOT GIVEN"], "text": "In the nineteenth century, New York’s immigrant neighbourhoods tended to concentrate around the harbour.", "a": "NO", "ev": "Passage 3", "why": "Most enclaves were located ‘between the industries located on the waterfront and the wealthy neighborhoods bordering Central Park’, not around the harbour."}, {"id": "36", "p": 3, "g": "sum", "t": "head", "text": "In chapter seven, Barr indicates how the lack of bedrock close to the surface does not explain why skyscrapers are absent from ___.", "a": "H", "ev": "Passage 3, chapter seven", "why": "‘the absence of bedrock … between Downtown and Midtown New York is the reason for skyscrapers not being built’: particular parts of the city."}, {"id": "37", "p": 3, "g": "sum", "t": "head", "text": "He points out that although the cost of foundations increases when bedrock is deep below the surface, this cannot be regarded as ___, [38]", "a": "D", "ev": "Passage 3, chapter seven", "why": "the costs ‘were neither prohibitively high’."}, {"id": "38", "p": 3, "g": "sum", "t": "head", "text": "… especially when compared to ___.", "a": "I", "ev": "Passage 3, chapter seven", "why": "nor were they large ‘compared to the overall cost of building a skyscraper’."}, {"id": "39", "p": 3, "g": "sum", "t": "head", "text": "He describes not only how ___ are made possible by the use of caissons, but he also discusses their [40]", "a": "B", "ev": "Passage 3, chapter seven", "why": "caissons ‘enable workers to dig down for considerable distances’."}, {"id": "40", "p": 3, "g": "sum", "t": "head", "text": "… but he also discusses their ___.", "a": "F", "ev": "Passage 3, chapter seven", "why": "Barr discusses ‘not only how caissons work, but also the dangers involved’."}];
+const TOTAL = 40;
+
+let S = {name:"",startedAt:0,answers:{},submitted:false,usedSec:0,cur:0,qh:52,fs:1,view:"q"};
+let confirming=false, tick=null, shownPart=0; const scrollPos={};
 const $ = id => document.getElementById(id);
-let main = $("main");
+const overlay=$("overlay"), chips=$("chips"), qbody=$("qbody"), qfoot=$("qfoot"), timerEl=$("timer"), pane=$("passage");
 
-/* ---------- saved progress (this browser only) ---------- */
-let P = {done:{}, open:{}, qz:{}};
-try{ const v = localStorage.getItem(KEY); if(v) P = Object.assign(P, JSON.parse(v)); }catch(e){}
-P.open = P.open || {}; P.qz = P.qz || {};
-function save(){ try{ localStorage.setItem(KEY, JSON.stringify(P)); }catch(e){} }
-const units = () => C.parts.map(p=>({id:p.id, title:p.title, kind:p.kind, blurb:p.blurb}));
-const isDone = id => !!P.qz[id];
-function updateProgress(){
-  const u = units(), n = u.filter(x=>isDone(x.id)).length, pct = Math.round(n/u.length*100);
-  $("progPct").textContent = pct+"%"; $("progLine").style.width = pct+"%";
+let progressReady=false;
+let saveTimer, saveQueue = Promise.resolve(), revision = Date.now();
+function save(){
+  clearTimeout(saveTimer);
+  $("saveStatus").textContent="Saving…";
+  saveTimer=setTimeout(persist,250);
 }
+const STORE_KEY="lm-reading-final-test";
+function persist(){
+  if(!progressReady) return;
+  clearTimeout(saveTimer);
+  try{ localStorage.setItem(STORE_KEY, JSON.stringify(S)); $("saveStatus").textContent="Saved ✓"; }
+  catch(e){ $("saveStatus").textContent="Not saved"; }
+}
+$("saveStatus").onclick=()=>persist();
+window.addEventListener("online",()=>persist());
+document.addEventListener("visibilitychange",()=>{ if(document.hidden && S.startedAt) persist(true); });
 const esc = s => String(s).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
-const shuffle = a => { a=a.slice(); for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1)); [a[i],a[j]]=[a[j],a[i]];} return a; };
+const norm = s => String(s||"").toLowerCase().replace(/[‐-―-]/g," ").replace(/[.,;:!?'"()‘’“”]/g," ").replace(/\s+/g," ").trim();
 
-/* ---------- illustrations (original artwork; drop a photo named essay-images/<slot>.jpg next to this page to replace one) ---------- */
-const S = (() => {
-  const W = (w,h,body) => `<svg viewBox="0 0 ${w} ${h}" aria-hidden="true"><rect width="${w}" height="${h}" fill="var(--ill-bg)"/>${body}</svg>`;
-  const desk = (w,y) => `<rect y="${y}" width="${w}" height="400" fill="var(--ill-desk)"/><rect y="${y}" width="${w}" height="10" fill="var(--ill-desk2)"/>`;
-  const lines = (x,y,n,w,gap,hl) => Array.from({length:n},(_,i)=>`<rect x="${x}" y="${y+i*gap}" width="${w-(i%3)*w*.14}" height="7" rx="3.5" fill="${hl&&hl.includes(i)?"var(--ill-3)":"var(--ill-line)"}"/>`).join("");
-  const paper = (x,y,w,h,rot,n,hl) => `<g transform="translate(${x} ${y}) rotate(${rot||0})"><rect width="${w}" height="${h}" rx="8" fill="var(--ill-paper)" stroke="var(--ill-line)" stroke-width="2"/>${lines(w*.12,h*.16,n||5,w*.74,h*.7/(n||5),hl)}</g>`;
-  const books = (x,y,cols,closed) => `<g transform="translate(${x} ${y})">${cols.map((c,i)=>`<rect x="${(i%2)*10}" y="${-i*30}" width="190" height="28" rx="4" fill="${c}"/>`).join("")}</g>`;
-  const laptop = (x,y,s,hl) => `<g transform="translate(${x} ${y}) scale(${s})"><rect width="300" height="190" rx="12" fill="var(--ill-1)"/><rect x="12" y="12" width="276" height="166" rx="5" fill="var(--ill-paper)"/>${lines(34,40,4,200,30,hl)}<path d="M-30 190 L330 190 L352 212 L-52 212Z" fill="var(--ill-4)"/></g>`;
-  const pen = (x,y,rot,c) => `<g transform="translate(${x} ${y}) rotate(${rot})"><rect width="170" height="13" rx="6.5" fill="${c||"var(--ill-1)"}"/><path d="M170 0l22 6.5-22 6.5z" fill="${c||"var(--ill-1)"}"/></g>`;
-  const quote = (x,y,s,c) => `<g fill="${c}" transform="translate(${x} ${y}) scale(${s})"><path d="M0 60 Q0 0 50 0 L50 22 Q26 24 26 46 L50 46 L50 100 L0 100Z"/><path d="M70 60 Q70 0 120 0 L120 22 Q96 24 96 46 L120 46 L120 100 L70 100Z"/></g>`;
-  const bubble = (x,y,w,c,flip,lc) => `<g transform="translate(${x} ${y})"><rect width="${w}" height="${w*.46}" rx="${w*.12}" fill="${c}"/><path d="${flip?`M${w*.72} ${w*.46} l6 ${w*.14} -${w*.2} -${w*.14}z`:`M${w*.26} ${w*.46} l-6 ${w*.14} ${w*.2} -${w*.14}z`}" fill="${c}"/><rect x="${w*.16}" y="${w*.14}" width="${w*.66}" height="${w*.05}" rx="${w*.025}" fill="${lc}"/><rect x="${w*.16}" y="${w*.26}" width="${w*.44}" height="${w*.05}" rx="${w*.025}" fill="${lc}"/></g>`;
-  const tick = (x,y,r) => `<circle cx="${x}" cy="${y}" r="${r}" fill="var(--good, #1B7443)"/><path d="M${x-r*.45} ${y} l${r*.32} ${r*.32} l${r*.62} -${r*.62}" fill="none" stroke="var(--ill-paper)" stroke-width="${r*.26}" stroke-linecap="round" stroke-linejoin="round"/>`;
-  const card = (x,c,icon) => `<g transform="translate(${x} 170)"><rect width="230" height="250" rx="18" fill="var(--ill-paper)" stroke="var(--ill-line)" stroke-width="2"/><circle cx="115" cy="95" r="58" fill="${c}"/>${icon}<rect x="40" y="180" width="150" height="14" rx="7" fill="${c}"/><rect x="60" y="208" width="110" height="10" rx="5" fill="var(--ill-line)"/></g>`;
-  return {
-    "cover": W(1280,720, desk(1280,560)+
-      card(240,"var(--ill-1)",`<text x="115" y="117" text-anchor="middle" font-family="system-ui, sans-serif" font-weight="800" font-size="60" fill="#fff">1</text>`)+
-      card(525,"var(--ill-3)",`<text x="115" y="117" text-anchor="middle" font-family="system-ui, sans-serif" font-weight="800" font-size="60" fill="#fff">2</text>`)+
-      card(810,"var(--ill-2)",`<text x="115" y="117" text-anchor="middle" font-family="system-ui, sans-serif" font-weight="800" font-size="60" fill="#fff">3</text>`)+
-      tick(1060,190,34)+pen(120,600,-12))
-  };
-})();
-const D = {};
-const IMG = {};
-function docHTML(key, alt){ return `<button class="docimg" data-zoom="${key}" aria-label="Enlarge: ${esc(alt)}"><img src="${IMG[key].uri}" width="${IMG[key].w}" height="${IMG[key].h}" alt="${esc(alt)}" loading="lazy"><span class="zoomhint" aria-hidden="true">Tap to enlarge</span></button>`; }
-function openZoom(key, alt){
-  const lb=document.createElement('div'); lb.className='lightbox'; lb.setAttribute('role','dialog'); lb.setAttribute('aria-modal','true'); lb.setAttribute('aria-label',alt||'Enlarged page');
-  lb.innerHTML=`<div class="lb-bar"><button data-z>Zoom in</button><button data-x>Close</button></div><div class="lb-scroll"><img src="${IMG[key].uri}" alt="${esc(alt||'')}"></div>`;
-  document.body.appendChild(lb); document.body.style.overflow='hidden';
-  const close=()=>{ lb.remove(); document.body.style.overflow=''; document.removeEventListener('keydown',esc2); };
-  const esc2=e=>{ if(e.key==='Escape') close(); };
-  lb.querySelector('[data-x]').onclick=close; document.addEventListener('keydown',esc2);
-  const z=lb.querySelector('[data-z]'); z.onclick=()=>{ lb.classList.toggle('zoomed'); z.textContent=lb.classList.contains('zoomed')?'Fit to screen':'Zoom in'; };
-  lb.querySelector('[data-x]').focus();
+/* marks for one item, and its maximum */
+function marks(q){
+  const v=S.answers[q.id];
+  if(q.t==="tf"||q.t==="head"||q.t==="mcq") return v===q.a?1:0;
+  if(q.t==="multi") return (Array.isArray(v)?v:[]).filter(x=>q.a.includes(x)).length;
+  return q.a.map(norm).includes(norm(v))?1:0;
 }
-document.addEventListener('click', e=>{ const b=e.target.closest('[data-zoom]'); if(b) openZoom(b.dataset.zoom, b.querySelector('img').alt); });
-function fig(slot, cls, cap){
-  if(D[slot]) return `<figure class="dgm" data-slot="${slot}">${D[slot]}</figure>`;
-  return `<figure class="fig ${cls||""}" data-slot="${slot}">${S[slot]||""}<img class="photo" src="essay-images/${slot}.jpg" alt="" loading="lazy" onerror="this.remove()">${cap?`<figcaption class="cap">${cap}</figcaption>`:""}</figure>`;
+const maxMarks = q => q.t==="multi"?2:1;
+const answered = q => { const v=S.answers[q.id]; return Array.isArray(v)? v.length>0 : norm(v)!==""; };
+const unanswered = () => Q.reduce((n,q)=>{ const v=S.answers[q.id]; if(q.t==="multi") return n+(2-(Array.isArray(v)?v.length:0)); return n+(answered(q)?0:1); },0);
+const partQ = p => Q.filter(q=>q.p===p);
+const partScore = p => partQ(p).reduce((s,q)=>s+marks(q),0);
+const partMax = p => partQ(p).reduce((s,q)=>s+maxMarks(q),0);
+const score = () => Q.reduce((s,q)=>s+marks(q),0);
+const label = q => q.nums ? q.nums.join("–") : q.id;
+function fmt(sec){ sec=Math.max(0,Math.round(sec)); return String(Math.floor(sec/60)).padStart(2,"0")+":"+String(sec%60).padStart(2,"0"); }
+function remaining(){ return LIMIT-(Date.now()-S.startedAt)/1000; }
+// IELTS Academic Reading conversion (approximate; official tables vary slightly by test).
+function band(raw){
+  const t=[[39,9],[37,8.5],[35,8],[33,7.5],[30,7],[27,6.5],[23,6],[19,5.5],[15,5],[13,4.5],[10,4],[8,3.5],[6,3],[4,2.5]];
+  for(const [m,b] of t) if(raw>=m) return b;
+  return "below 2.5";
+}
+function applyPrefs(){
+  document.documentElement.style.setProperty("--qh", S.qh+"%");
+  document.documentElement.style.setProperty("--fs", S.fs);
 }
 
-/* ---------- blocks ---------- */
-const ICON = {
-  mc:`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M8 12.5l2.5 2.5L16 9.5"/></svg>`,
-  flash:`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"><rect x="3" y="7" width="13" height="13" rx="2"/><path d="M8 4h11a2 2 0 0 1 2 2v11"/></svg>`,
-  process:`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="5" cy="12" r="2.5"/><circle cx="19" cy="12" r="2.5"/><path d="M7.5 12h9M13 8.5l3.5 3.5-3.5 3.5"/></svg>`,
-  match:`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="5" cy="6" r="2"/><circle cx="5" cy="18" r="2"/><circle cx="19" cy="6" r="2"/><circle cx="19" cy="18" r="2"/><path d="M7 6 L17 18 M7 18 L17 6"/></svg>`,
-  sort:`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"><rect x="3" y="4" width="7" height="7" rx="1.5"/><rect x="14" y="4" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><path d="M14 17.5h7" stroke-linecap="round"/></svg>`
-};
-const BAND = {
-  mc:["Activity","Check your understanding","Choose an answer, then submit."],
-  flash:["Activity","Flashcards","Tap a card to turn it over."],
-  process:["Activity","Step by step","Work through each step in order."],
-  sort:["Activity","Sorting activity","Tap the pile where each sentence belongs."],
-  match:["Activity","Matching","Choose the right answer for each item, then submit."],
-  mcm:["Activity","Check your understanding","Tick every answer that applies, then submit."]
-};
-function band(kind, inner){
-  const h = BAND[kind]; kind = kind==="mcm"?"mc":kind;
-  return `<section class="band"><div class="band-head"><span class="band-icon" aria-hidden="true">${ICON[kind]}</span><span><small>${h[0]}</small><b>${h[1]}</b><span class="sub">${h[2]}</span></span></div>${inner}</section>`;
-}
-let uid = 0;
-function blockHTML(b){
-  const id = "b"+(++uid);
-  switch(b.t){
-    case "banner": return `<div class="wide">${fig(b.img,"banner",b.cap)}</div>`;
-    case "image": return fig(b.img,"",b.cap);
-    case "text": return `<section class="${b.h?"sec":""}">${b.h?`<h2 class="bh">${esc(b.h)}</h2>`:""}<div class="prose">${b.p}</div></section>`;
-    case "list": return `<ol class="nlist">${b.items.map((x,i)=>`<li><span>${i+1}</span><div>${x}</div></li>`).join("")}</ol>`;
-    case "acc": return `<div class="acc">${b.items.map(x=>`<details><summary>${esc(x.h)}</summary><div class="prose">${x.p}</div></details>`).join("")}</div>`;
-    case "mc": return band(b.multi?"mcm":"mc",`<div class="act" data-kind="mc" id="${id}"></div>`);
-    case "match": return band("match",`<div class="act" data-kind="match" id="${id}"></div>`);
-    case "doc": return `<figure class="docfig">${docHTML(b.img,b.alt)}<figcaption>Tap the table to enlarge it.</figcaption></figure>`;
-    case "note": return `<aside class="note"><span class="note-ic" aria-hidden="true">!</span><div class="prose">${b.p}</div></aside>`;
-    case "tabs": return `<div class="tabs"><div class="tablist" role="tablist">${b.items.map((x,i)=>`<button role="tab" id="${id}-t${i}" aria-controls="${id}-p${i}" aria-selected="${i===0}" tabindex="${i===0?0:-1}">${esc(x.h)}</button>`).join("")}</div>${b.items.map((x,i)=>`<div class="tabpanel" role="tabpanel" id="${id}-p${i}" aria-labelledby="${id}-t${i}" ${i?"hidden":""}><div class="prose">${x.p}</div></div>`).join("")}</div>`;
-    case "flash": return band("flash",`<div class="act"><div class="cards">${b.cards.map(c=>`<button class="flash" aria-pressed="false"><span class="in"><span class="face front"><small>Term</small>${c.f}</span><span class="face back"><small>Meaning</small>${c.b}</span></span></button>`).join("")}</div></div>`);
-    case "process": return band("process",`<div class="act" data-kind="process" id="${id}"></div>`);
-    case "sort": return band("sort",`<div class="act" data-kind="sort" id="${id}"></div>`);
-  }
-  return "";
-}
-function origHTML(o){ return o && o.length ? `<div class="orig"><small>Original sentence${o.length>1?"s":""}</small>${o.map(x=>`<p>“${esc(x)}”</p>`).join("")}</div>` : ""; }
-function mountMC(el, b, opts){
-  opts = opts || {};
-  let pick = b.multi ? new Set() : null, checked = false, ok = false;
-  const isOn = i => b.multi ? pick.has(i) : pick===i;
-  const any = () => b.multi ? (b.pickN ? pick.size===b.pickN : pick.size>0) : pick!=null;
-  const draw = () => {
-    let fbText = "";
-    if(checked){ fbText = (!b.multi && b.answers[pick].f) || b.fb || ""; }
-    el.innerHTML = `${opts.label?`<div class="label">${opts.label}</div>`:""}${origHTML(b.orig)}<div class="q">${b.q}</div>
-      ${b.pickN?`<div class="limit">Choose ${b.pickN} answers</div>`:""}<div class="choices${b.grid?" grid":""}" role="${b.multi?"group":"radiogroup"}">${b.answers.map((x,i)=>{
-        let cls=""; if(checked){ if(isOn(i)) cls = x.c?" right":" wrong"; else if(opts.reveal && x.c) cls=" right"; }
-        return `<button class="choice${cls}" role="${b.multi?"checkbox":"radio"}" aria-checked="${isOn(i)}" data-i="${i}" ${checked?"disabled":""}>${b.multi?`<span class="box">${isOn(i)?"✓":""}</span>`:`<span class="dot"></span>`}<span>${x.h}</span></button>`;}).join("")}</div>
-      ${checked?`<div class="fb ${ok?"ok":"no"}"><b>${ok?"Correct":"Not quite"}</b>${fbText?`<div>${fbText}</div>`:(!ok&&!opts.reveal?`<div>Have another look and try again.</div>`:"")}</div>`:""}
-      <div class="btnrow">${checked
-        ? (opts.onNext ? `<button class="btn" data-act="next">${opts.nextLabel||"Next"}</button>` : (ok?"":`<button class="btn ghost" data-act="retry">Try again</button>`))
-        : `<button class="btn" data-act="check" ${any()?"":"disabled"}>Submit</button>`}</div>`;
-    el.querySelectorAll(".choice").forEach(c=>c.onclick=()=>{ const i=+c.dataset.i; if(b.multi){ if(pick.has(i)) pick.delete(i); else if(!b.pickN || pick.size<b.pickN) pick.add(i); } else pick=i; draw(); });
-    const btn = el.querySelector("[data-act]");
-    if(btn) btn.onclick = () => {
-      if(btn.dataset.act==="check"){
-        checked=true;
-        ok = b.multi ? b.answers.every((x,i)=>x.c===pick.has(i)) : b.answers[pick].c;
-        if(opts.onAnswer) opts.onAnswer(ok, b.marks ? b.answers.filter((x,i)=>x.c&&pick.has(i)).length : null); draw();
-      }
-      else if(btn.dataset.act==="retry"){ checked=false; pick=b.multi?new Set():null; draw(); }
-      else opts.onNext();
-    };
-  };
-  draw();
-}
-function mountProcess(el, b){
-  let i = 0; const n = b.steps.length, stepsOnly = b.steps.filter(s=>s.k==="step").length;
-  const draw = () => {
-    const s = b.steps[i]; const stepNo = b.steps.slice(0,i+1).filter(x=>x.k==="step").length;
-    el.innerHTML = `<div class="proc-top"><div class="proc-dots" aria-hidden="true">${b.steps.map((_,k)=>`<i class="${k===i?"on":""}"></i>`).join("")}</div><div class="proc-step">${b.steps.some(x=>x.img)?`${i+1} of ${n}`:(s.k==="step"?`Step ${stepNo} of ${stepsOnly}`:(s.k==="intro"?"Overview":"Summary"))}</div></div>
-      <div class="proc-body"><h3>${esc(s.h)}</h3>${s.p?`<div class="prose">${s.p}</div>`:""}${s.img?docHTML(s.img,s.h):""}</div>
-      <div class="btnrow">${i>0?`<button class="btn ghost" data-d="-1">Back</button>`:""}${i<n-1?`<button class="btn" data-d="1">${i===0?"Start":"Next"}</button>`:`<button class="btn ghost" data-d="restart">Start again</button>`}</div>`;
-    el.querySelectorAll("[data-d]").forEach(x=>x.onclick=()=>{ i = x.dataset.d==="restart"?0:i+(+x.dataset.d); draw(); });
-  };
-  draw();
-}
-function mountSort(el, b){
-  let deck, placed, msg, msgCls;
-  const mixed = d => d.every((c,i)=>i<2 || !(c.p===d[i-1].p && c.p===d[i-2].p));
-  const reset = () => { let n=0; do { deck = shuffle(b.cards); } while(!mixed(deck) && ++n<200); placed = b.piles.map(()=>[]); msg = "Tap the pile where this sentence belongs."; msgCls=""; draw(); };
-  const draw = (shake) => {
-    const card = deck[0];
-    el.innerHTML = `${origHTML(b.orig)}<div class="label">${b.cards.length-deck.length} of ${b.cards.length} sorted</div>
-      ${card?`<div class="sort-card${shake?" shake":""}">${esc(card.h)}</div>`:`<div class="fb ok"><b>All sorted</b><div>Every sentence is in the right pile.</div></div>`}
-      <div class="sort-msg ${msgCls}" aria-live="polite">${card?esc(msg):""}</div>
-      <div class="piles${b.piles.length>2?" n3":""}">${b.piles.map((p,i)=>`<button class="pile" data-p="${i}" ${card?"":"disabled"}><b>${esc(p)}</b>${placed[i].map(t=>`<span class="placed">${esc(t)}</span>`).join("")}</button>`).join("")}</div>
-      ${card?"":`<div class="btnrow"><button class="btn ghost" data-r="1">Start again</button></div>`}`;
-    el.querySelectorAll(".pile").forEach(x=>x.onclick=()=>{
-      const p=+x.dataset.p;
-      if(p===card.p){ placed[p].push(card.h); deck.shift(); msg="Correct. Tap the pile for the next sentence."; msgCls="ok"; draw(); }
-      else { msg=`Not quite. This isn't ${b.piles[p].toLowerCase()} — try another pile.`; msgCls="no"; draw(true); }
-    });
-    const r=el.querySelector("[data-r]"); if(r) r.onclick=reset;
-  };
-  reset();
-}
-function mountAll(blocks){
-  main.querySelectorAll(".act[data-kind]").forEach((el,k)=>{
-    const b = blocks.filter(x=>["mc","process","sort","match"].includes(x.t))[k];
-    if(b.t==="mc") mountMC(el,b); else if(b.t==="process") mountProcess(el,b); else if(b.t==="match") mountMatch(el,b,{}); else mountSort(el,b);
-  });
-  main.querySelectorAll(".tabs").forEach(tb=>{
-    const tabs=[...tb.querySelectorAll('[role="tab"]')];
-    const sel=i=>tabs.forEach((x,k)=>{ x.setAttribute("aria-selected",k===i); x.tabIndex=k===i?0:-1; document.getElementById(x.getAttribute("aria-controls")).hidden=k!==i; });
-    tabs.forEach((x,i)=>{ x.onclick=()=>sel(i); x.onkeydown=e=>{ if(e.key==="ArrowRight"||e.key==="ArrowLeft"){ const n=(i+(e.key==="ArrowRight"?1:-1)+tabs.length)%tabs.length; sel(n); tabs[n].focus(); } }; });
-  });
-  main.querySelectorAll(".flash").forEach(f=>f.onclick=()=>f.setAttribute("aria-pressed", f.getAttribute("aria-pressed")==="true"?"false":"true"));
+/* ---------- passages ---------- */
+function showPart(p){
+  if(shownPart===p) return;
+  if(shownPart) scrollPos[shownPart]=pane.scrollTop;
+  document.querySelectorAll("article[data-part]").forEach(a=>a.hidden = +a.dataset.part!==p);
+  shownPart=p; pane.scrollTop=scrollPos[p]||0;
+  $("barTitle").textContent = PARTS[p-1].title;
 }
 
-/* ---------- views ---------- */
-function setBar(kick, title){ $("barKick").textContent = kick; $("barTitle").textContent = title; }
-function footer(){ return `<div class="foot"><span>IELTS Academic Reading</span><span style="display:flex;gap:16px;flex-wrap:wrap">${CFG.links.map(l=>`<a href="${l[0]}">${esc(l[1])}</a>`).join("")}</span></div>`; }
-function home(){
-  setBar("Course", CFG.short);
-  const u = units(); const firstOpen = u.find(x=>!isDone(x.id)) || u[0];
-  const started = u.some(x=>isDone(x.id));
-  main.innerHTML = `<div class="col">
-    <div class="wide">${fig("cover","banner")}</div>
-    <div class="cover">
-      <div class="badge"><i>IR</i>${esc(CFG.series)}</div>
-      <h1>${esc(C.title)}</h1>
-      <p class="lede">${esc(C.description)}</p>
-      <a class="btn big" href="#${firstOpen.id}" style="text-align:center;text-decoration:none">${u.every(x=>isDone(x.id))?"Try Passage 1 again":started?"Continue: "+esc(firstOpen.kind):"Start the test"}</a>
+/* ---------- start ---------- */
+function renderStart(){
+  $("tools").hidden=true; timerEl.hidden=true; $("tabs").hidden=true;
+  overlay.hidden=false;
+  overlay.innerHTML=`
+  <div class="card">
+    <div class="kick">IELTS Academic Reading · mock test</div>
+    <h2>Final practice test</h2>
+    <div class="facts">
+      <div class="fact"><b>60</b><span>minutes</span></div>
+      <div class="fact"><b>40</b><span>questions</span></div>
+      <div class="fact"><b>3</b><span>passages</span></div>
     </div>
-    <div class="lessons">${u.map((x,i)=>`<a class="lcard" href="#${x.id}" style="text-decoration:none;color:inherit"><span class="num ${isDone(x.id)?"done":""}">${isDone(x.id)?"✓":(x.id==="quiz"?"Q":i+1)}</span><span><small>${esc(x.kind)}</small><b>${esc(x.title)}</b>${P.qz[x.id]?`<small>Latest score: ${P.qz[x.id].last} / ${pts(C.parts.find(p=>p.id===x.id).questions)}</small>`:`<small>${esc(x.blurb)}</small>`}</span><span class="go">${isDone(x.id)?"Review":"Open"} →</span></a>`).join("")}</div>
-    ${bandBox()}
-    ${footer()}</div>`;
+    <div class="plist">
+      <div><b>Part 1</b><span>The thylacine · Questions 1–13</span></div>
+      <div><b>Part 2</b><span>Palm oil · Questions 14–26</span></div>
+      <div><b>Part 3</b><span>Building the Skyline · Questions 27–40</span></div>
+    </div>
+    <ul>
+      <li>Spend about 20 minutes on each passage. Use the Part tabs to move between them.</li>
+      <li>The passage stays on screen above the questions. Drag the bar between them to resize.</li>
+      <li>You can change any answer until you submit. The test submits itself after 60 minutes.</li>
+      <li>After you submit, you'll see your score out of 40, an estimated band, and the evidence for every answer.</li>
+    </ul>
+    <div class="field"><label for="nameIn">Your name</label>
+      <input id="nameIn" maxlength="120" autocomplete="name" placeholder="e.g. Sara Al-Harbi" value="${esc(S.name)}"></div>
+    <button class="big" id="startBtn" ${S.name.trim()?"":"disabled"}>Start the test</button>
+    <p><a href="microbes">Try I contain multitudes · 16-minute reading</a></p>
+    <p><a href="misinformation">Try The persistence and peril of misinformation · 16-minute reading</a></p>
+    <p><a href="birds">Try The origins of birds · 16-minute reading</a></p>
+    <p><a href="driverless">Try Driverless cars · 16-minute reading</a></p>
+    <p><a href="collecting">Try Collecting as a Hobby · 16-minute reading</a></p>
+    <p><a href="./">Full reading mock test</a></p>
+    <p class="hint">Turn on Do Not Disturb and keep your phone upright. Your progress is saved for this browser if the page reloads.</p>
+  </div>`;
+  const ni=$("nameIn"), sb=$("startBtn");
+  ni.addEventListener("input",()=>{ S.name=ni.value; sb.disabled=!ni.value.trim(); });
+  ni.addEventListener("keydown",e=>{ if(e.key==="Enter"&&ni.value.trim()) start(); });
+  sb.addEventListener("click", start);
 }
-function lesson(n){
-  const L = C.lessons[n]; if(!L) return home();
-  const id = "lesson-"+(n+1), next = units()[n+1];
-  setBar(`Lesson ${n+1} of ${C.lessons.length}`, L.title);
-  uid = 0;
-  const first = L.blocks[0] && L.blocks[0].t==="banner" ? blockHTML(L.blocks[0]) : "";
-  const rest = (first?L.blocks.slice(1):L.blocks);
-  const chunks = [[]]; rest.forEach(b=>{ if(b.t==="cont") chunks.push([]); else chunks[chunks.length-1].push(b); });
-  const total = chunks.length;
-  let opened = isDone(id) ? total : Math.min(total, Math.max(1, P.open[id]||1));
-  const contHTML = k => `<div class="cont" data-k="${k}" ${k>=opened?"hidden":""}>${k===opened-1?`<button class="btn" data-go="${k}">Continue <span aria-hidden="true">↓</span></button>`:`<span class="done">Section ${k+1} of ${total} done</span>`}</div>`;
-  main.innerHTML = `<div class="col lesson">${first}
-    <div><div class="kick">Lesson ${n+1} · ${total} sections</div><h1 style="margin-top:6px">${esc(L.title)}</h1></div>
-    ${chunks.map((ch,k)=>`<div class="chunk" data-k="${k}" ${k>=opened?"hidden":""}>${ch.map(blockHTML).join("")}</div>${k<total-1?contHTML(k):""}`).join("")}
-    <div class="next" id="lessonEnd" ${opened<total?"hidden":""}><small>${isDone(id)?"You've completed this lesson.":"You've reached the end of this lesson."}</small>
-      <button class="btn big" id="doneBtn">${next?`Complete and continue: ${esc(next.kind==="Final check"?"Quiz":next.title)}`:"Complete"}</button>
-      <a href="#" style="color:var(--brand);font-weight:700;font-size:14px">Back to course home</a></div>
-    ${footer()}</div>`;
-  mountAll(rest.filter(b=>b.t!=="cont"));
-  main.addEventListener("click", function go(e){
-    const btn = e.target.closest("[data-go]"); if(!btn) return;
-    const k = +btn.dataset.go; opened = k+2; P.open[id] = opened; save();
-    btn.parentElement.innerHTML = `<span class="done">Section ${k+1} of ${total} done</span>`;
-    const nx = main.querySelector(`.chunk[data-k="${k+1}"]`); nx.hidden = false;
-    const c2 = main.querySelector(`.cont[data-k="${k+1}"]`);
-    if(c2){ c2.hidden=false; c2.innerHTML = `<button class="btn" data-go="${k+1}">Continue <span aria-hidden="true">↓</span></button>`; }
-    else $("lessonEnd").hidden = false;
-    nx.scrollIntoView({behavior: matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth", block:"start"});
-  });
-  $("doneBtn").onclick = () => { P.done[id]=true; save(); updateProgress(); location.hash = next ? next.id : ""; };
-}
-let Q = null;
-const pts = qs => qs.reduce((s,q)=>s+(q.marks||1),0);
-const bandFor = n => { for(const [min,b] of C.bands) if(n>=min) return b; return null; };
-function totals(){
-  const done = C.parts.filter(p=>P.qz[p.id]);
-  return {all: done.length===C.parts.length, n: done.reduce((s,p)=>s+P.qz[p.id].last,0), parts: done.length};
-}
-function bandBox(){
-  const t = totals(); if(!t.all) return "";
-  const b = bandFor(t.n);
-  return `<div class="bandbox"><div><small>Total (latest attempt at each passage)</small><b>${t.n} / 40</b></div><div><small>Estimated band</small><b>${b===null?"below 2.5":b}</b></div></div>
-    <details class="bandtable"><summary>How the band is worked out</summary><table><tr><th>Correct answers</th><th>Band</th></tr>${C.bands.map(([min,b],i)=>{const max=i===0?40:C.bands[i-1][0]-1;return `<tr><td>${min}–${max}</td><td>${b}</td></tr>`}).join("")}</table></details>`;
-}
-function quiz(QZ){
-  setBar("IELTS Academic Reading", QZ.kind+": "+QZ.title);
-  const qs = QZ.questions, total = pts(qs), idx = C.parts.indexOf(QZ), nextPart = C.parts[idx+1];
-  const rec = () => P.qz[QZ.id];
-  const startScreen = () => {
-    const r = rec();
-    main.innerHTML = `<div class="col"><div><div class="kick">${esc(QZ.kind)} · Questions ${esc(QZ.rng)}</div><h1 style="margin-top:6px">${esc(QZ.title)}</h1></div>
-      ${QZ.intro}
-      <div class="act"><p class="lede" style="font-size:18px">${qs.length} questions, ${total} marks. After each answer you'll see whether you were right, with the evidence from the passage.</p>
-      ${r?`<div class="fb ok"><b>Your latest score: ${r.last} / ${total}</b><div>Best so far: ${r.best} / ${total}</div></div>`:""}
-      <button class="btn big" id="qStart">${r?"Try this passage again":"Start "+esc(QZ.kind)}</button></div>${footer()}</div>`;
-    $("qStart").onclick = () => { Q = {i:0, res:[]}; question(); };
-  };
-  const question = () => {
-    const q = qs[Q.i], last = Q.i===qs.length-1;
-    const head = `<div class="qhead"><span>${esc(QZ.kind)} · ${q.marks?"Questions":"Question"} ${esc(q.num)}</span><span>Questions ${esc(QZ.rng)}</span></div>
-      <div class="qbar"><i style="width:${(Q.i)/qs.length*100}%"></i></div><div class="qsec">${esc(q.sec)}</div><div class="act" id="qa"></div>`;
-    if(!$("splitQ")){
-      main.innerHTML = `<div class="split" id="split"><section class="split-text" id="splitText" aria-label="Reading passage"><div class="split-tag">${esc(QZ.kind)} · scroll to read</div>${QZ.reading}</section><section class="split-q" id="splitQ" aria-label="Questions"></section></div>`;
-      const fit = () => { const s=$("split"); if(!s) return; s.style.height = Math.max(420, window.innerHeight - s.getBoundingClientRect().top - 10)+"px"; };
-      main.style.paddingBottom = "0"; window.scrollTo(0,0); fit(); window.onresize = fit;
-    }
-    $("splitQ").innerHTML = head; $("splitQ").scrollTop = 0;
-    const el = $("qa"), lab = (q.marks?"Questions ":"Question ")+q.num;
-    const onNext = () => { if(last) results(); else { Q.i++; question(); } };
-    const onAnswer = (ok,p) => Q.res[Q.i] = (p!=null ? p : (ok?1:0));
-    if(q.t==="mc") mountMC(el, q, {label:lab, reveal:true, onAnswer, onNext, nextLabel:last?"See my score":"Next question"});
-    else mountFITB(el, q, {label:lab, onAnswer, onNext, last});
-  };
-  const results = () => {
-    window.onresize = null; window.scrollTo(0,0);
-    const right = Q.res.reduce((s,x)=>s+(x||0),0), r = rec();
-    P.qz[QZ.id] = {last: right, best: Math.max(right, r?r.best:0)}; save(); updateProgress();
-    const strip = h => h.replace(/<\/p>/g," ").replace(/<[^>]+>/g,"").trim();
-    main.innerHTML = `<div class="col"><div><div class="kick">Your score · ${esc(QZ.kind)}</div><h1 style="margin-top:6px">${esc(QZ.title)}: complete</h1></div>
-      <div class="act"><div class="score"><b>${right} / ${total}</b><span>Questions ${esc(QZ.rng)}</span></div>
-      ${bandBox() || `<p class="lede" style="font-size:16px">Finish all three passages to see your total out of 40 and an estimated band score.</p>`}
-      <div class="review">${qs.map((q,i)=>{ const m=q.marks||1, got=Q.res[i]||0; return `<div class="rv"><span class="tick ${got===m?"done":"no"}">${got===m?"✓":(got>0?got+"/"+m:"✕")}</span><p>${esc(strip(q.q))}</p></div>`;}).join("")}</div>
-      <div class="btnrow">${nextPart?`<a class="btn" href="#${nextPart.id}" style="text-decoration:none">Go to ${esc(nextPart.kind)}</a>`:""}<button class="btn ${nextPart?"ghost":""}" id="qAgain">Try again</button><a class="btn ghost" href="#" style="text-decoration:none">Home</a></div></div>${footer()}</div>`;
-    $("qAgain").onclick = () => { Q = {i:0,res:[]}; question(); };
-  };
-  startScreen();
-}
-function mountFITB(el, q, opts){
-  let val = "", checked = false, ok = false;
-  const norm = s => s.toLowerCase().replace(/[.,;:!?'"’]/g,"").replace(/\s+/g," ").trim();
-  const draw = () => {
-    const parts = q.q.split(/_{3,}/);
-    el.innerHTML = `${opts.label?`<div class="label">${opts.label} · Write your answer</div>${q.limit?`<div class="limit">${q.limit}</div>`:""}`:""}<div class="q">${parts[0]}<input id="fitbIn" class="fitb" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="Your answer" value="${esc(val)}" ${checked?"disabled":""}>${parts.slice(1).join("")}</div>
-      ${checked?`<div class="fb ${ok?"ok":"no"}"><b>${ok?"Correct":"Not quite"}</b><div>${ok?q.ok:q.no}</div></div>`:""}
-      <div class="btnrow">${checked?`<button class="btn" data-a="next">${opts.last?"See my result":"Next question"}</button>`:`<button class="btn" data-a="check" ${norm(val)?"":"disabled"}>Submit</button>`}</div>`;
-    const inp = el.querySelector("#fitbIn"), b = el.querySelector("[data-a]");
-    if(!checked){ inp.oninput = () => { val = inp.value; b.disabled = !norm(val); }; inp.onkeydown = e => { if(e.key==="Enter" && norm(val)) b.click(); }; }
-    b.onclick = () => { if(b.dataset.a==="check"){ checked = true; ok = q.a.some(x=>norm(x)===norm(val)); if(opts.onAnswer) opts.onAnswer(ok); draw(); } else opts.onNext(); };
-  };
-  draw();
-}
-function mountMatch(el, q, opts){
-  const terms = shuffle(q.pairs.map(p=>p.a)); let order = shuffle(q.pairs.map((_,i)=>i));
-  let sel = {}, checked = false;
-  const allRight = () => order.every(i=>sel[i]===q.pairs[i].a);
-  const draw = () => {
-    const allSet = order.every(i=>sel[i]); const ok = checked && allRight();
-    const fbText = checked ? (ok ? q.ok : q.no) : "";
-    el.innerHTML = `${opts.label?`<div class="label">${opts.label}</div>`:""}<div class="q">${q.q}</div>
-      <div class="match">${order.map(i=>{ const p=q.pairs[i]; const r = checked && sel[i]===p.a;
-        return `<div class="mrow ${checked?(r?"right":"wrong"):""}"><p>${esc(p.b)}</p>
-          <select data-i="${i}" ${checked?"disabled":""} aria-label="Choose the match for: ${esc(p.b)}"><option value="">Choose…</option>${terms.map(t=>`<option ${sel[i]===t?"selected":""}>${esc(t)}</option>`).join("")}</select>
-          ${checked&&!r&&opts.onNext?`<span class="ans">Answer: ${esc(p.a)}</span>`:""}</div>`;}).join("")}</div>
-      ${checked?`<div class="fb ${ok?"ok":"no"}"><b>${ok?"Correct":"Not quite"}</b><div>${fbText || (ok?"Every item is matched correctly.":(opts.onNext?"The right answers are shown under each item.":"The items in red aren't right yet. Try again."))}</div></div>`:""}
-      <div class="btnrow">${checked?(opts.onNext?`<button class="btn" data-a="next">${opts.last?"See my result":"Next question"}</button>`:(ok?"":`<button class="btn ghost" data-a="retry">Try again</button>`)):`<button class="btn" data-a="check" ${allSet?"":"disabled"}>Submit</button>`}</div>`;
-    el.querySelectorAll("select").forEach(s=>s.onchange=()=>{ sel[+s.dataset.i]=s.value; draw(); });
-    const b = el.querySelector("[data-a]");
-    if(b) b.onclick = () => {
-      if(b.dataset.a==="check"){ checked=true; if(opts.onAnswer) opts.onAnswer(allRight()); draw(); }
-      else if(b.dataset.a==="retry"){ checked=false; order.forEach(i=>{ if(sel[i]!==q.pairs[i].a) delete sel[i]; }); draw(); }
-      else opts.onNext();
-    };
-  };
-  draw();
+function start(){
+  S.name=S.name.trim(); S.startedAt=Date.now(); S.answers={}; S.submitted=false; S.cur=0; S.view="q";
+  save(); overlay.hidden=true; renderTest();
 }
 
-/* ---------- drawer + routing ---------- */
-function drawer(open){
-  $("drawer").hidden = !open; $("scrim").hidden = !open; $("menuBtn").setAttribute("aria-expanded", open);
-  if(open){
-    const cur = location.hash.slice(1);
-    $("drawer").innerHTML = `<h2>${esc(C.title)}</h2>
-      <a class="navitem" href="#" ${!cur?'aria-current="page"':""} style="color:inherit;text-decoration:none"><span class="tick">⌂</span><span><b>Course home</b></span></a>
-      ${units().map((x,i)=>`<a class="navitem" href="#${x.id}" ${cur===x.id?'aria-current="page"':""} style="color:inherit;text-decoration:none"><span class="tick ${isDone(x.id)?"done":""}">${isDone(x.id)?"✓":(x.id==="quiz"?"Q":i+1)}</span><span><small>${esc(x.kind)}</small><b>${esc(x.title)}</b></span></a>`).join("")}
-      <button class="closebtn" id="closeD">Close</button>`;
-    $("closeD").onclick = () => drawer(false);
-    $("drawer").querySelectorAll("a").forEach(a=>a.addEventListener("click",()=>drawer(false)));
-    $("drawer").querySelector("a").focus();
+/* ---------- test ---------- */
+function startTimer(){
+  clearInterval(tick);
+  const upd=()=>{
+    if(S.submitted){ clearInterval(tick); return; }
+    const r=remaining();
+    timerEl.textContent=fmt(r);
+    timerEl.classList.toggle("warn", r<=120 && r>60);
+    timerEl.classList.toggle("crit", r<=60);
+    if(r<=0) submit(true);
+  };
+  upd(); tick=setInterval(upd,1000);
+}
+function renderTest(){
+  $("tools").hidden=false; timerEl.hidden=false; $("tabs").hidden=PARTS.length<2;
+  if(!S.submitted) startTimer();
+  else { timerEl.textContent=score()+"/"+TOTAL; timerEl.classList.remove("warn","crit"); }
+  renderAll();
+}
+function renderAll(){ renderTabs(); renderChips(); renderQ(); }
+function curPart(){ return Q[S.cur].p; }
+function renderTabs(){
+  const cp = (S.submitted && S.view==="res") ? 0 : curPart();
+  $("tabs").innerHTML = PARTS.map(P=>{
+    const info = S.submitted ? `${partScore(P.p)}/${partMax(P.p)} correct` : `${partQ(P.p).reduce((n,q)=>n+(q.t==="multi"?(S.answers[q.id]||[]).length:(answered(q)?1:0)),0)}/${partMax(P.p)} done`;
+    return `<button class="tab" role="tab" aria-selected="${cp===P.p}" data-p="${P.p}"><b>Part ${P.p}</b><span>${info}</span></button>`;
+  }).join("");
+  $("tabs").querySelectorAll(".tab").forEach(b=>b.onclick=()=>{
+    const p=+b.dataset.p; S.view="q"; confirming=false;
+    if(curPart()!==p) S.cur=Q.findIndex(q=>q.p===p);
+    save(); renderAll();
+  });
+}
+function renderChips(){
+  const p = curPart(); let h="";
+  if(S.submitted) h+=`<button class="chip res ${S.view==="res"?"cur":""}" data-res="1">Score</button>`;
+  Q.forEach((q,i)=>{
+    if(q.p!==p) return;
+    let c="chip";
+    if(S.submitted){ const m=marks(q); c+= m===maxMarks(q)?" ok":(m>0?" half":" no"); }
+    else if(answered(q)) c+=" done";
+    if(S.view==="q" && i===S.cur) c+=" cur";
+    h+=`<button class="${c}" data-i="${i}" aria-label="Question ${label(q)}">${label(q)}</button>`;
+  });
+  chips.innerHTML=h;
+  chips.querySelectorAll("[data-i]").forEach(b=>b.onclick=()=>{ S.view="q"; S.cur=+b.dataset.i; confirming=false; save(); renderAll(); });
+  const r=chips.querySelector("[data-res]"); if(r) r.onclick=()=>{ S.view="res"; save(); renderAll(); };
+  const cur=chips.querySelector(".cur"); if(cur) cur.scrollIntoView({block:"nearest",inline:"center"});
+}
+function clearMarks(){ document.querySelectorAll(".ev.on").forEach(e=>e.classList.remove("on")); }
+
+function renderQ(){
+  clearMarks();
+  if(S.submitted && S.view==="res") return renderResult();
+  const q=Q[S.cur]; showPart(q.p);
+  const v=S.answers[q.id]; const done=S.submitted; const g=G[q.g];
+  let h=`<div class="qinner"><div class="instr"><b>${g.title}.</b> ${g.text}</div>`;
+
+  if(q.t==="tf"){
+    h+=`<div class="qtext"><span class="n">${q.id}</span><span>${esc(q.text)}</span></div><div class="choices" role="radiogroup" aria-label="Answer for question ${q.id}">`;
+    (q.labels||["TRUE","FALSE","NOT GIVEN"]).forEach(o=>{
+      h+=`<button class="choice tf" role="radio" aria-checked="${v===o}" data-o="${o}" ${done?"disabled":""}><span class="dot"></span>${o}</button>`;
+    });
+    h+=`</div>`;
+  } else if(q.t==="mcq"){
+    h+=`<div class="qtext"><span class="n">${q.id}</span><span>${esc(q.text)}</span></div><div class="choices${q.grid?" lgrid":""}" role="radiogroup" aria-label="Answer for question ${q.id}">`;
+    q.opts.forEach(([k,t])=>{
+      const right = done && k===q.a ? " right":"";
+      h+=`<button class="choice${right}" role="radio" aria-checked="${v===k}" data-o="${k}" ${done?"disabled":""}><span class="key">${k}</span><span class="txt">${esc(t)}</span></button>`;
+    });
+    h+=`</div>`;
+  } else if(q.t==="head"){
+    h+=`<div class="notes-title">${esc(g.notes||"")}</div><div class="qtext"><span class="n">${q.id}</span><span>${esc(q.text).replace(/\[(\d+)\]/g,'<span class="other">($1) ______</span>').replace("___",`<span class="sgap">${v?esc(v)+" · "+esc((HEADINGS.find(x=>x[0]===v)||["",""])[1]):"&nbsp;"+q.id+"&nbsp;"}</span>`)}</span></div><div class="choices" role="radiogroup" aria-label="Phrase for gap ${q.id}">`;
+    HEADINGS.forEach(([k,t])=>{
+      const right = done && k===q.a ? " right":"";
+      h+=`<button class="choice${right}" role="radio" aria-checked="${v===k}" data-o="${k}" ${done?"disabled":""}><span class="key">${k}</span><span class="txt">${esc(t)}</span></button>`;
+    });
+    h+=`</div>`;
+  } else if(q.t==="multi"){
+    const sel=Array.isArray(v)?v:[];
+    h+=`<div class="qtext"><span class="n">${label(q)}</span><span>${esc(q.text)}</span></div><div class="choices" role="group" aria-label="Choose two answers for questions ${label(q)}">`;
+    q.opts.forEach(([k,t])=>{
+      const on=sel.includes(k); const right = done && q.a.includes(k) ? " right":"";
+      h+=`<button class="choice${right}" role="checkbox" aria-checked="${on}" data-o="${k}" ${done||(!on&&sel.length>=2)?"disabled":""}><span class="key">${k}</span><span class="txt">${esc(t)}</span></button>`;
+    });
+    h+=`</div>`;
+    if(!done) h+=`<div class="picked">${sel.length}/2 chosen${sel.length>=2?" · tap a chosen answer to change it":""}</div>`;
+  } else {
+    const fill = s => esc(s).replace(/\[(\d+)\]/g,'<span class="other">($1) ______</span>');
+    h+=`${g.notes?`<div class="notes-title">${esc(g.notes)}</div>`:""}${q.sub?`<div class="subnote">${esc(q.sub)}</div>`:""}
+    <div class="gap"><span class="n">${q.id}</span>&nbsp; ${fill(q.pre)} <input id="gap${q.id}" aria-label="Answer for question ${q.id}" autocomplete="off" autocapitalize="off" spellcheck="false" value="${esc(v||"")}" ${done?"disabled":""}> ${fill(q.post)}</div>`;
+  }
+
+  if(done){
+    const m=marks(q), mx=maxMarks(q);
+    const cls = m===mx?"ok":(m>0?"half":"no");
+    let yours, correct;
+    if(q.t==="multi"){ const sel=Array.isArray(v)?v:[]; yours = sel.length? sel.slice().sort().join(", ") : "<i>no answer</i>"; correct=q.a.join(", "); }
+    else if(q.t==="gap"){ yours = norm(v)? esc(v):"<i>no answer</i>"; correct=q.a[0]; }
+    else { yours = v? esc(v):"<i>no answer</i>"; correct=q.a; }
+    let extra="";
+    if(q.t==="gap" && m===0 && norm(v) && norm(v).split(" ").length>q.lim) extra=` Your answer is over the word limit (${q.lim===1?"one word only":"no more than two words"}).`;
+    const head = q.t==="multi" ? `${m} of 2 marks` : (m?"Correct":"Not quite");
+    h+=`<div class="verdict ${cls}">
+      <span class="h">${head}</span>
+      <span>Your answer: <b>${yours}</b>${m===mx?"":` · Correct: <b>${esc(correct)}</b>`}</span>
+      <span>${esc(q.ev)}. ${esc(q.why)}${extra}</span>
+    </div>`;
+    const evKey = q.qn || q.id;
+    if(document.querySelector(`.ev[data-q~="${evKey}"]`)) h+=`<button class="linkbtn" id="showEv" data-k="${evKey}">Show in the text</button>`;
+  }
+  h+=`</div>`;
+  qbody.innerHTML=h; qbody.scrollTop=0;
+
+  if(!done){
+    if(q.t==="tf"||q.t==="head"||q.t==="mcq"){
+      qbody.querySelectorAll(".choice").forEach(b=>b.onclick=()=>{ S.answers[q.id]=b.dataset.o; save(); renderQ(); renderChips(); renderTabs(); });
+    } else if(q.t==="multi"){
+      qbody.querySelectorAll(".choice").forEach(b=>b.onclick=()=>{
+        let sel=Array.isArray(S.answers[q.id])?S.answers[q.id].slice():[];
+        const k=b.dataset.o;
+        if(sel.includes(k)) sel=sel.filter(x=>x!==k); else if(sel.length<2) sel.push(k);
+        S.answers[q.id]=sel; save(); renderQ(); renderChips(); renderTabs();
+      });
+    } else {
+      const inp=$("gap"+q.id);
+      inp.addEventListener("input",()=>{ S.answers[q.id]=inp.value; save(); renderChips(); renderTabs(); });
+      inp.addEventListener("keydown",e=>{ if(e.key==="Enter"){ inp.blur(); go(1); } });
+    }
+  } else {
+    const se=$("showEv"); if(se) se.onclick=()=>showEvidence(se.dataset.k);
+  }
+  renderFoot();
+}
+function showEvidence(k){
+  clearMarks();
+  const els=document.querySelectorAll(`article:not([hidden]) .ev[data-q~="${k}"]`);
+  els.forEach(e=>e.classList.add("on"));
+  if(els[0]){
+    const top=els[0].getBoundingClientRect().top - pane.getBoundingClientRect().top + pane.scrollTop - 40;
+    pane.scrollTo({top, behavior: matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth"});
   }
 }
-$("menuBtn").onclick = () => drawer($("drawer").hidden);
-$("scrim").onclick = () => drawer(false);
-document.addEventListener("keydown", e => { if(e.key==="Escape" && !$("drawer").hidden) drawer(false); });
-function route(){
-  const fresh = main.cloneNode(false); main.replaceWith(fresh); main = fresh;
-  const h = location.hash.slice(1); const m = /^lesson-(\d+)$/.exec(h);
-  const part = C.parts.find(p=>p.id===h); if(part) quiz(part); else home();
-  updateProgress(); window.scrollTo(0,0);
+function go(d){
+  const n=S.cur+d; if(n<0||n>=Q.length) return;
+  S.cur=n; confirming=false; save(); renderAll();
 }
-window.addEventListener("hashchange", route);
-route();
+function renderFoot(){
+  const last=S.cur===Q.length-1;
+  const nextLabel = (!last && Q[S.cur+1].p!==Q[S.cur].p) ? `Part ${Q[S.cur+1].p}` : "Next";
+  if(S.submitted){
+    qfoot.innerHTML=`<button class="sbtn" id="prev" ${S.cur===0?"disabled":""}>Back</button><button class="sbtn pri" id="next">${last?"Score":nextLabel}</button>`;
+    $("prev").onclick=()=>go(-1);
+    $("next").onclick=()=>{ if(last){ S.view="res"; save(); renderAll(); } else go(1); };
+    return;
+  }
+  if(confirming){
+    const left=unanswered();
+    qfoot.innerHTML=`<div class="confirm" style="flex:1"><span>${left?`You have <b>${left}</b> unanswered question${left>1?"s":""}. `:""}Submit the whole test now? You can't change your answers afterwards.</span>
+      <div class="row"><button class="sbtn" id="keep">Keep working</button><button class="sbtn pri" id="doSub">Submit</button></div></div>`;
+    $("keep").onclick=()=>{ confirming=false; renderFoot(); };
+    $("doSub").onclick=()=>submit(false);
+    return;
+  }
+  qfoot.innerHTML=`<button class="sbtn" id="prev" ${S.cur===0?"disabled":""}>Back</button>
+    <button class="sbtn ${last?"":"pri"}" id="next" ${last?"disabled":""}>${nextLabel}</button>
+    <button class="sbtn ${last?"pri":""}" id="sub">Submit</button>`;
+  $("prev").onclick=()=>go(-1);
+  $("next").onclick=()=>go(1);
+  $("sub").onclick=()=>{ confirming=true; renderFoot(); };
+}
+function submit(auto){
+  if(S.submitted) return;
+  S.submitted=true; S.usedSec=Math.min(LIMIT,(Date.now()-S.startedAt)/1000); S.view="res"; S.auto=!!auto; confirming=false;
+  clearInterval(tick); save();
+  if(document.activeElement) document.activeElement.blur();
+  renderTest();
+}
+
+/* ---------- result ---------- */
+function resultText(){
+  return `Reading: Final practice test | ${S.name} | ${score()}/40 | band ${band(score())} | P1 ${partScore(1)}/13, P2 ${partScore(2)}/13, P3 ${partScore(3)}/14 | time ${fmt(S.usedSec)}`;
+}
+function renderResult(){
+  const sc=score();
+  qbody.innerHTML=`<div class="qinner">
+    <div class="kick">${S.auto?"Time's up · ":""}Your result</div>
+    <div class="score"><b>${sc}</b><span>/ 40 correct</span></div>
+    <div><span class="band">Estimated band ${band(sc)}</span></div>
+    <div class="pscores">${PARTS.map(P=>`<div><b>${partScore(P.p)}/${partMax(P.p)}</b><span>Part ${P.p}</span></div>`).join("")}</div>
+    <p class="hint">Time used: ${fmt(S.usedSec)} of ${fmt(LIMIT)}.</p>
+    <p class="hint">Send your result to your teacher: copy it, then paste it into the class chat.</p>
+    <textarea id="copyArea" rows="3" readonly>${esc(resultText())}</textarea>
+    <div class="row"><button class="sbtn pri" id="copyBtn">Copy my result</button><button class="sbtn" id="rev">Review answers</button></div>
+    <div class="row" id="retakeRow"><button class="linkbtn" id="retake">Take the test again</button></div>
+  </div>`;
+  qfoot.innerHTML="";
+  $("copyBtn").onclick=()=>{
+    const ta=$("copyArea"), txt=resultText();
+    const fallback=()=>{ ta.focus(); ta.select(); toast("Text selected. Tap Copy to copy it."); };
+    try{ navigator.clipboard.writeText(txt).then(()=>toast("Copied. Paste it in the chat."),fallback); }catch(e){ fallback(); }
+  };
+  $("rev").onclick=()=>{ S.view="q"; S.cur=0; save(); renderAll(); };
+  $("retake").onclick=()=>{
+    $("retakeRow").innerHTML=`<div class="confirm" style="flex:1"><span>This clears all your answers and restarts the 60-minute timer.</span><div class="row"><button class="sbtn" id="rtNo">Cancel</button><button class="sbtn pri" id="rtYes">Start again</button></div></div>`;
+    $("rtNo").onclick=renderResult;
+    $("rtYes").onclick=()=>{ S.submitted=false; S.startedAt=0; S.answers={}; S.cur=0; save(); chips.innerHTML=""; qbody.innerHTML=""; qfoot.innerHTML=""; renderStart(); };
+  };
+}
+function toast(msg){
+  const t=document.createElement("div"); t.className="toast"; t.textContent=msg; t.setAttribute("role","status");
+  document.body.appendChild(t); setTimeout(()=>t.remove(),2400);
+}
+
+/* ---------- resizing + text size ---------- */
+(function(){
+  const d=$("divider"), m=$("main"); let drag=false;
+  const setH=y=>{ const r=m.getBoundingClientRect(); let p=(r.bottom-y)/r.height*100; p=Math.max(22,Math.min(78,p)); S.qh=Math.round(p); applyPrefs(); };
+  d.addEventListener("pointerdown",e=>{ drag=true; d.setPointerCapture(e.pointerId); });
+  d.addEventListener("pointermove",e=>{ if(drag) setH(e.clientY); });
+  d.addEventListener("pointerup",()=>{ drag=false; save(); });
+  d.addEventListener("keydown",e=>{ if(e.key==="ArrowUp") S.qh=Math.min(78,S.qh+4); else if(e.key==="ArrowDown") S.qh=Math.max(22,S.qh-4); else return; e.preventDefault(); applyPrefs(); save(); });
+  $("fsUp").onclick=()=>{ S.fs=Math.min(1.4,+(S.fs+0.1).toFixed(2)); applyPrefs(); save(); };
+  $("fsDown").onclick=()=>{ S.fs=Math.max(0.8,+(S.fs-0.1).toFixed(2)); applyPrefs(); save(); };
+})();
+
+/* ---------- boot ---------- */
+overlay.innerHTML='<div class="card" role="status"><h2>Opening your reading test…</h2><p class="hint">Checking for saved progress.</p></div>';
+async function restore(){
+  try{ const v=localStorage.getItem(STORE_KEY); if(v) S=JSON.parse(v); }catch(e){}
+}
+for(;;){
+  try { await restore(); break; }
+  catch {
+    overlay.innerHTML='<div class="card"><h2>Unable to load your test</h2><p class="hint">Check your connection, then try again. Your saved progress has not been changed.</p><button class="big" id="retryLoad">Try again</button></div>';
+    await new Promise(resolve=>$("retryLoad").onclick=()=>{ $("retryLoad").disabled=true; $("retryLoad").textContent="Loading…"; resolve(); });
+  }
+}
+progressReady=true;
+
+applyPrefs(); showPart(1);
+if(!S.startedAt) renderStart();
+else {
+  overlay.hidden=true;
+  if(!S.submitted && remaining()<=0) submit(true); else renderTest();
+}
 })();
 </script>
+
 </body>
 </html>
